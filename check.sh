@@ -192,7 +192,7 @@ print(f"  {bad} broken links")
 sys.exit(1 if bad else 0)
 PY
 
-echo "4. bentwire $("$bin/bentwired" --version 2>/dev/null || true)"
+echo "4. bentwire"
 mkdir -p "$tmp/root/characters" "$tmp/home" "$tmp/run"
 chmod 700 "$tmp/run"
 ln -s "$here" "$tmp/root/characters/classics"
