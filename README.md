@@ -224,6 +224,10 @@ source file and its SHA-256 prefix in `[source]`. `pack.toml` is not generated: 
 pack metadata it holds the display labels where the files cannot tell (product qualifiers
 such as "third-party", and names such as Saeko-sensei and Tutor).
 
+`BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
+originals: the structure, the sounds, the links and every character in a headless
+`bentwired`. CI runs it with the released bentwire 0.11.0.
+
 ## Screenshots and GIFs
 
 bentwire with these characters on a real KDE Plasma 6 desktop (default Breeze look, with the
@@ -235,7 +239,7 @@ bentwire tray icon in the panel).
 <td align="center"><img src="screenshots/ask.gif" width="400" alt="Clippit shows a Build failed message with Show log and Ignore buttons in the Office balloon, and the pointer clicks Show log"><br><code>ask</code>: the Office balloon, and a click on a button</td>
 </tr>
 <tr>
-<td align="center"><img src="screenshots/menu.gif" width="400" alt="Clippit's right-click menu with Hide, Options..., Choose Assistant... and Animate!, the pointer moving over its items"><br>The right-click menu</td>
+<td align="center"><img src="screenshots/menu.gif" width="400" alt="Clippit's right-click menu with Hide, Options..., Choose Assistant..., Animate! and Size, the pointer moving over its items"><br>The right-click menu</td>
 <td align="center"><img src="screenshots/drag.gif" width="400" alt="The pointer drags Clippit across the desktop"><br>Dragging the character across the desktop</td>
 </tr>
 <tr>

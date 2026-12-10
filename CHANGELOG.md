@@ -6,6 +6,25 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2026.12.0] - 2026-12-10
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.11.0. 61 characters, every
+`.bwc`, the balloon theme and every picture unchanged: the bentwire 0.11.0 converter
+regenerates all of them byte-identically.
+
+### Added
+
+- `check.sh` checks the pack without the originals: the structure of `pack.toml`,
+  `CONTENTS.md`, `sources.sh` and every `.bwc`, all 1160 sounds with `flac -t`, the links
+  in the documentation, and that a headless `bentwired` lists and selects every character
+  without a warning. CI runs it with the released bentwire 0.11.0 and compares the latest
+  release with its tag.
+
+### Changed
+
+- README: install with `bentwire characters install classics`.
+- The release archive leaves out `check.sh` and `.github/`.
+
 ## [2026.11.4] - 2026-11-28
 
 Requires bentwire 0.1.0 or later. 61 characters, pictures unchanged.
@@ -103,7 +122,10 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.2...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.0...HEAD
+[2026.12.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.4...2026.12.0
+[2026.11.4]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.3...2026.11.4
+[2026.11.3]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.2...2026.11.3
 [2026.11.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.1...2026.11.2
 [2026.11.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.0...2026.11.1
 [2026.11.0]: https://github.com/mschabhuettl/bentwire-classics/releases/tag/2026.11.0
