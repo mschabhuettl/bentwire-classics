@@ -183,10 +183,19 @@ and Agent characters are smaller than their sources.
 ## Install
 
 ```sh
-git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentwire/characters/classics
+bentwire characters install classics
 ```
 
-Restart `bentwired` to pick it up; `bentwire characters` lists the ids.
+This downloads the latest release, checks its SHA-256 and unpacks it into
+`~/.local/share/bentwire/characters/classics`. A running `bentwired` finds the characters
+at once; `bentwire characters` lists the ids and `bentwire select clippit` switches. Run
+the command again to update. To remove the pack, delete that folder.
+
+A git checkout in the same place works as well and is left alone by the command:
+
+```sh
+git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentwire/characters/classics
+```
 
 ## Regenerate
 
