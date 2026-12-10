@@ -1,2 +1,4 @@
 gallery/ export-ignore
 screenshots/ export-ignore
+.github/ export-ignore
+check.sh export-ignore
