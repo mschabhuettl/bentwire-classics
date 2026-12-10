@@ -186,7 +186,7 @@ and Agent characters are smaller than their sources.
 bentwire characters install classics
 ```
 
-This downloads the latest release, checks its SHA-256 and unpacks it into
+This needs bentwire 0.1.2 or later. It downloads the latest release, checks its SHA-256 and unpacks it into
 `~/.local/share/bentwire/characters/classics`. A running `bentwired` finds the characters
 at once; `bentwire characters` lists the ids and `bentwire select clippit` switches. Run
 the command again to update. To remove the pack, delete that folder.

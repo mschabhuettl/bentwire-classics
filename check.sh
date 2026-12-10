@@ -164,6 +164,8 @@ for f in "$here"/*.bwc; do
   unzip -q "$f" 'sounds/*' -d "$tmp/sounds/$id" 2>/dev/null || true # a character without sounds
 done
 n=$(find "$tmp/sounds" -name '*.flac' | wc -l)
+want=$(python3 -I -c 'import sys, zipfile; print(sum(n.startswith("sounds/") and n.endswith(".flac") for f in sys.argv[1:] for n in zipfile.ZipFile(f).namelist()))' "$here"/*.bwc)
+[ "$n" -gt 0 ] && [ "$n" = "$want" ] || { echo "  FAIL $n of $want FLAC files unpacked"; exit 1; }
 find "$tmp/sounds" -name '*.flac' -print0 | xargs -0 -r -n 200 flac --test --totally-silent --warnings-as-errors
 echo "  $n FLAC files pass flac --test without a warning"
 
@@ -199,6 +201,7 @@ ln -s "$here" "$tmp/root/characters/classics"
 cat > "$tmp/load.sh" <<'SH'
 set -euo pipefail
 "$BIN/bentwired" --headless --characters "$ROOT" > "$LOG" 2>&1 &
+pid=$!
 for _ in $(seq 300); do "$BIN/bentwire" status > /dev/null 2>&1 && break; sleep 0.2; done
 "$BIN/bentwire" characters > "$LIST"
 cut -f1 "$LIST" | while read -r id; do
@@ -207,7 +210,7 @@ cut -f1 "$LIST" | while read -r id; do
   [ "$("$BIN/bentwire" status | sed -n 's/^character=//p')" = "$id" ] || { echo "  FAIL $id is not selected"; exit 1; }
 done
 "$BIN/bentwire" quit
-wait
+wait "$pid"
 SH
 env -i PATH="$PATH" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_DATA_DIRS="$tmp/none" \
   LANG=C.UTF-8 BIN="$bin" ROOT="$tmp/root" LOG="$tmp/daemon.log" LIST="$tmp/list.tsv" \
