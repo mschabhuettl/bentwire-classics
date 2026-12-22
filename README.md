@@ -226,7 +226,7 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
-`bentwired`. CI runs it with the released bentwire 0.11.0.
+`bentwired`. CI runs it with the released bentwire 0.13.0.
 
 ## Screenshots and GIFs
 
