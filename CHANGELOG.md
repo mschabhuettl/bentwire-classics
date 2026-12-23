@@ -6,6 +6,21 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-23
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.13.0. 61 characters, every
+`.bwc` unchanged: the bentwire 0.13.0 converter regenerates all of them byte-identically.
+
+### Removed
+
+- Office balloon theme: `bullet-tip.png`, `arrow-up.png` and `arrow-down.png`. No
+  `theme.toml` key names them, bentwire never loaded them, and the bentwire 0.13.0
+  converter no longer writes them. The balloon looks the same.
+
+### Changed
+
+- CI checks the pack with the released bentwire 0.13.0.
+
 ## [2026.12.0] - 2026-12-10
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.11.0. 61 characters, every
@@ -122,7 +137,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.0...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.1...HEAD
+[2026.12.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.0...2026.12.1
 [2026.12.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.4...2026.12.0
 [2026.11.4]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.3...2026.11.4
 [2026.11.3]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.2...2026.11.3
