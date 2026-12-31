@@ -6,6 +6,12 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-31
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.17.0 and 0.18.0. 61 characters,
+every `.bwc` and the balloon theme unchanged: the bentwire 0.17.0 converter regenerates all
+of them byte-identically.
+
 ### Added
 
 - `CHARACTERS.md`: size, animations, frames, sounds, mouth pictures and languages of every
@@ -25,7 +31,7 @@ All notable changes to the classics pack are documented here. The format follows
   characters of the tour are shorter, and the tour's GIF palette keeps the skin tones of
   Merlin's face. The seven PNGs and `say.gif` come out byte-identical and are unchanged.
   The pictures are not part of the release archive.
-- CI checks the pack with the released bentwire 0.17.0, and every week with the newest
+- CI checks the pack with the released bentwire 0.18.0, and every week with the newest
   bentwire release.
 
 ## [2026.12.1] - 2026-12-23
@@ -159,7 +165,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.1...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.2...HEAD
+[2026.12.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.1...2026.12.2
 [2026.12.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.0...2026.12.1
 [2026.12.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.4...2026.12.0
 [2026.11.4]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.3...2026.11.4

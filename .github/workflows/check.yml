@@ -14,8 +14,8 @@ permissions:
 
 env:
   # The bentwire release the pack is checked with.
-  BENTWIRE_VERSION: 0.17.0
-  BENTWIRE_SHA256: 3956e3a138d8c306f16d2e49dec2bc837bce0006f57b0de8e5e76b00b7378746
+  BENTWIRE_VERSION: 0.18.0
+  BENTWIRE_SHA256: 46816eb51c46f76d60851018b2da66a1d920bfac973c8931add8fb7f21d9e6ce
 
 jobs:
   check:

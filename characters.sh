@@ -7,6 +7,7 @@
 # Needs python3 (3.11 or later).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
+case "${1:-}" in "" | --check) ;; *) echo "usage: $0 [--check]" >&2; exit 2 ;; esac
 python3 -I - "$here" "${1:-}" <<'PY'
 import sys, tomllib, zipfile
 from pathlib import Path

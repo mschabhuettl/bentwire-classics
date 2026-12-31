@@ -222,14 +222,15 @@ the Office palette for bitmap actors from `MSO97.DLL` (Office 97; the two Greeti
 Workshop actors, whose own palette is in no source file, take their colours from `rocky-97`,
 which shows the same pictures), rasterises vector actors with bentwire's WMF rasteriser
 (1x and 2x, aliased), extracts the balloon theme from `OBALLOON.DLL` 10.0.2607 (Office XP),
-and writes `CONTENTS.md`. The output is byte-identical on every run. Each `.bwc` names its
+and writes `CONTENTS.md`. Run `./characters.sh` afterwards for `CHARACTERS.md`. The output is
+byte-identical on every run. Each `.bwc` names its
 source file and its SHA-256 prefix in `[source]`. `pack.toml` is not generated: besides the
 pack metadata it holds the display labels where the files cannot tell (product qualifiers
 such as "third-party", and names such as Saeko-sensei and Tutor).
 
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
-`bentwired`. CI runs it with the released bentwire 0.17.0, and every week with the newest
+`bentwired`. CI runs it with the released bentwire 0.18.0, and every week with the newest
 bentwire release.
 
 ## Fidelity
@@ -246,9 +247,9 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   sample for sample. Of the other 38, 37 are exact duplicates inside one file, and one
   sound of Dot is too short for Microsoft Agent to play at all.
 - **Mouths.** The 25 Agent characters carry the mouth pictures of their originals, on the
-  same frames: 1614 pictures on 240 frames. Eleven characters have none because their
-  originals have none (the Office 2000 assistants, Courtney, Sharky) or only empty ones
-  (Checkmate). With `bentwire speech on` the mouth moves while the character speaks.
+  same frames: 1614 pictures on 240 frames. Eleven of them have none because their
+  originals have none (the Office 2000 assistants, Courtney, Rover, Sharky) or only empty
+  ones (Checkmate). With `bentwire speech on` the mouth moves while the character speaks.
 - **No sound.** Checkmate, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
