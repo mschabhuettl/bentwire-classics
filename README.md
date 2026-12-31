@@ -243,6 +243,10 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   playable, and these are the pack's 1160 sounds: decoded, each is equal to the original
   sample for sample. Of the other 38, 37 are exact duplicates inside one file, and one
   sound of Dot is too short for Microsoft Agent to play at all.
+- **Mouths.** The 25 Agent characters carry the mouth pictures of their originals, on the
+  same frames: 1614 pictures on 240 frames. Eleven characters have none because their
+  originals have none (the Office 2000 assistants, Courtney, Sharky) or only empty ones
+  (Check). With `bentwire speech on` the mouth moves while the character speaks.
 - **No sound.** Check, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
