@@ -3,8 +3,8 @@
 #
 #   BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh
 #
-# 1. Structure: pack.toml, CONTENTS.md, sources.sh, the README gallery and the .bwc files
-#    agree; every .bwc is a well-formed character archive.
+# 1. Structure: pack.toml, CONTENTS.md, CHARACTERS.md, sources.sh, the README gallery and
+#    the .bwc files agree; every .bwc is a well-formed character archive.
 # 2. Sounds: every FLAC file passes `flac -t` without a warning.
 # 3. Links: every relative link and picture in the Markdown files exists.
 # 4. bentwire: the released daemon lists every character with its label and loads each one
@@ -156,6 +156,8 @@ for e in errors:
 print(f"  {len(ids)} characters, {len(errors)} errors")
 sys.exit(1 if errors else 0)
 PY
+"$here/characters.sh" --check
+echo "  CHARACTERS.md is current"
 
 echo "2. sounds"
 mkdir "$tmp/sounds"

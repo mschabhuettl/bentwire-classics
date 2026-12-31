@@ -158,6 +158,8 @@ for Agent 2.0, `-15` for Agent 1.5, `-97` for Office 97 actors, `-bob` for Micro
 actors, `-act` for other actors. `clippit` is the default.
 
 [CONTENTS.md](CONTENTS.md) lists the source file of every id and every excluded source.
+[CHARACTERS.md](CHARACTERS.md) lists the facts of every character: size, animations, frames,
+sounds, mouth pictures and languages (made by `characters.sh`).
 
 ### Not included
 
@@ -246,8 +248,8 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
 - **Mouths.** The 25 Agent characters carry the mouth pictures of their originals, on the
   same frames: 1614 pictures on 240 frames. Eleven characters have none because their
   originals have none (the Office 2000 assistants, Courtney, Sharky) or only empty ones
-  (Check). With `bentwire speech on` the mouth moves while the character speaks.
-- **No sound.** Check, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
+  (Checkmate). With `bentwire speech on` the mouth moves while the character speaks.
+- **No sound.** Checkmate, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
   `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.

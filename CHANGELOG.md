@@ -8,6 +8,9 @@ All notable changes to the classics pack are documented here. The format follows
 
 ### Added
 
+- `CHARACTERS.md`: size, animations, frames, sounds, mouth pictures and languages of every
+  character, made by `characters.sh` from the `.bwc` files; `check.sh` fails when it is
+  not current.
 - README section "Fidelity": what was compared between the originals and the pack
   (animations, frames, sounds, regeneration and a full run in bentwire 0.17.0), and which
   oddities come from the originals.
