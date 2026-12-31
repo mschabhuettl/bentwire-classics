@@ -197,8 +197,9 @@ the command again to update. To remove the pack, delete that folder.
 
 The command runs `curl` and `tar`. Where `curl` is missing (a plain Debian or Ubuntu
 install does not have it), it stops with "downloading ... failed": install `curl` and run
-it again. Checked with the `.deb` of bentwire 0.18.0 on Ubuntu 24.04 and its `.rpm` on
-Fedora.
+it again. Checked with the `.deb` of bentwire 0.18.0 on Ubuntu 24.04, its `.rpm` on
+Fedora and its Flatpak, where the pack goes to
+`~/.var/app/org.bentwire.Agent/data/bentwire/characters/classics`.
 
 A git checkout in the same place works as well and is left alone by the command:
 
