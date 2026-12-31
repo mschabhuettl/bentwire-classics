@@ -194,6 +194,11 @@ This needs bentwire 0.1.2 or later. It downloads the latest release, checks its 
 at once; `bentwire characters` lists the ids and `bentwire select clippit` switches. Run
 the command again to update. To remove the pack, delete that folder.
 
+The command runs `curl` and `tar`. Where `curl` is missing (a plain Debian or Ubuntu
+install does not have it), it stops with "downloading ... failed": install `curl` and run
+it again. Checked with the `.deb` of bentwire 0.18.0 on Ubuntu 24.04 and its `.rpm` on
+Fedora.
+
 A git checkout in the same place works as well and is left alone by the command:
 
 ```sh
@@ -231,7 +236,8 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
 `bentwired`. CI runs it with the released bentwire 0.18.0, and every week with the newest
-bentwire release.
+bentwire release. GitHub pauses that weekly run after 60 days without activity in the
+repository.
 
 ## Fidelity
 

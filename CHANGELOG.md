@@ -6,6 +6,11 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README: `bentwire characters install classics` needs `curl` and `tar`; checked with the
+  `.deb` and `.rpm` of bentwire 0.18.0.
+
 ## [2026.12.2] - 2026-12-31
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.17.0 and 0.18.0. 61 characters,
