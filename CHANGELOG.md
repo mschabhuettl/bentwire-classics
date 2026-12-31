@@ -6,15 +6,23 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2027.01.0] - 2027-01-01
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.18.0. 61 characters, every
+`.bwc`, the balloon theme and every picture unchanged; this release changes the
+documentation only.
+
 ### Added
 
 - README, Fidelity: the pictures of the 26 vector actors compared with the original
   drawings played by Wine's GDI, all 20688 poses at 1x and 2x; frame durations compared
   for all 25 Agent characters.
 - README section "Troubleshooting".
-- README: the pictures compared again with bentwire 0.18.0, none changed.
+- README: the pictures compared again with bentwire 0.18.0, none replaced; the PNGs are
+  byte-identical once the desktop has settled, no longer "on every run".
 - README: `bentwire characters install classics` needs `curl` and `tar`; checked with the
-  `.deb` and `.rpm` of bentwire 0.18.0.
+  `.deb`, the `.rpm` and the Flatpak of bentwire 0.18.0.
+- README: GitHub pauses the weekly CI run after 60 days without activity.
 
 ## [2026.12.2] - 2026-12-31
 
@@ -175,7 +183,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.2...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.0...HEAD
+[2027.01.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.2...2027.01.0
 [2026.12.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.1...2026.12.2
 [2026.12.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.0...2026.12.1
 [2026.12.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.11.4...2026.12.0

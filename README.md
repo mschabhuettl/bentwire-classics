@@ -215,7 +215,8 @@ git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentw
   daemon found; the pack adds 61 ids. `bentwire doctor` reports on the character
   folders and the Office balloon theme.
 - **An animation never ends, and later requests wait.** It is one of the endless loops
-  (see [Fidelity](#fidelity)). `bentwire stop --all` ends it.
+  (see [Fidelity](#fidelity)). `bentwire stop` ends it, and with it the requests that
+  were waiting.
 - **No sound.** Eight characters have none (see [CHARACTERS.md](CHARACTERS.md)). For the
   others, `bentwire doctor` has a line on the sound output, and `sound_effects` must not
   be `false` in bentwire's configuration.
@@ -224,8 +225,9 @@ git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentw
   [CHARACTERS.md](CHARACTERS.md).
 - **Earl says nothing.** The Agent 2.0 Earl has his word balloon turned off in his own
   file; `ask` still shows its balloon.
-- **Is my copy intact?** `./check.sh` in a git checkout checks every file against the
-  manifest and loads every character in a headless daemon.
+- **Is my copy intact?** An installed pack was checked against the release's SHA-256 when
+  it was downloaded. In a git checkout, `check.sh` (see [Regenerate](#regenerate)) tests
+  every `.bwc` archive and loads every character in a headless daemon.
 
 ## Regenerate
 
@@ -281,15 +283,15 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
   `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.
-- **Playing.** In bentwire 0.17.0 all 61 characters load, speak in a balloon, ask with
-  buttons and open their menu, and all 2573 animations start; 2163 ran to their end
-  within the time allowed.
+- **Playing.** In bentwire 0.17.0 all 61 characters load, ask with buttons and open
+  their menu, and 60 speak in a word balloon (Earl's file turns his off). All 2573
+  animations start; 2163 ran to their end within the time allowed.
 
 Some things look like faults and are what the originals say:
 
 - 381 animations are endless loops (for example `Processing`, `Reading`, `Writing`, and
   `Anim1` of most Microsoft Bob actors). They run until `bentwire stop`; requests queued
-  behind them wait.
+  behind them wait, and the stop drops them too.
 - Animations with random branches can take a different time on every run; a few idle
   animations may go on for a minute or more.
 - Earl (Agent 2.0) has no word balloon: his file turns it off.
@@ -304,27 +306,31 @@ are those of the Office palette.
 The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
 among them) are drawings that bentwire's own rasteriser turns into pixels. They were
 compared with a second rendering: the original drawings played by the GDI of Wine 10.0
-(not Microsoft's), all 20688 poses, at 1x and at 2x.
+(not Microsoft's), all 20688 poses, at 1x and at 2x. A pose is one distinct picture of an
+actor; frames share poses.
 
-- Every pose shows the same shapes in the same colours at the same place; for no actor
-  does a shift by one pixel fit better.
+- Apart from the 29 poses with text (below), every pose looked at shows the same shapes
+  in the same colours at the same place, and for no actor does a shift by one pixel fit
+  better. Looked at by eye were the worst poses of nine actors; the numbers cover all.
 - The two renderings differ along the edges of shapes and lines: in 7.0 % of the drawn
-  pixels at 1x and 4.2 % at 2x. Differences thicker than two pixels are rare: leaving
-  the poses with text aside, at most 22 pixels of one pose at 1x, and 25 at 2x, lie
-  fully inside a differing area.
-- Outlines come out slightly lighter in the pack: 1 % fewer black pixels over all actors,
-  13 % for the Office 97 dolphin. Wine draws a pen two pixels wide 2.85 pixels thick on a
+  pixels at 1x and 4.2 % at 2x, all poses counted. Differences thicker than two pixels are
+  rare: count the pixels whose eight neighbours differ as well, and the worst pose without
+  text has 22 of them at 1x; at 2x the worst has 25.
+- Outlines come out slightly lighter in the pack: 1 % fewer black pixels over all actors
+  at both sizes; for the Office 97 dolphin 13 % fewer at 1x and 8 % at 2x. Wine draws a pen two pixels wide 2.85 pixels thick on a
   45 degree diagonal (2.03 on a horizontal or vertical line); bentwire's rule gives the
   pen its width at every angle.
 - Which of the two is closer to Windows is not known; nothing here ran the original
   program.
 - 29 poses of Clippit (Office 97) and Scribble contain text in Albertus Medium or
-  Courier New. Neither font is shipped, so the text is drawn in another typeface.
+  Courier New. Neither font is shipped: the pack draws the text in Tahoma, Wine in its own
+  substitute, so these poses cannot be compared.
 - Both renderings place the parts of a pose by the same rule (edges truncated to whole
   pixels), so this comparison does not test that rule.
 
-Not compared with any original: the colours of the two Greetings Workshop actors, which
-are taken from `rocky-97` because no source carries their palette.
+The two Greetings Workshop actors are the weakest point: no source carries their palette,
+so their colours are taken from `rocky-97`, and bentwire's tests compare their pictures
+only by an average colour distance, not pixel for pixel.
 
 ## Screenshots and GIFs
 
@@ -371,11 +377,12 @@ byte-identical, the others with the same frames, except that a single frame time
 differ by 50 ms or one run has an extra short frame. The script sets `balloon_font = "Tahoma"`, so the word balloons show
 Tahoma; without that setting they use fontconfig's fallback, see bentwire's README.
 
-Last compared with the released bentwire 0.18.0: the seven PNGs and five GIFs came out
-byte-identical, `drag.gif` with one frame time 50 ms longer and `tour.gif` with one extra
-short frame. One of three runs caught the panel before it had settled in `idle.png`; when
-a PNG differs, record again before trusting the difference. GIFs are compared frame by
-frame (pixels and frame times), not by file.
+Last compared with the released bentwire 0.18.0: the seven PNGs and five of the GIFs came
+out byte-identical. The other two have the same frames: `drag.gif` with one frame time
+50 ms longer, `tour.gif` with one extra short frame. No picture was replaced. One of
+three runs caught the panel before it had settled in `idle.png`; when a PNG differs,
+record again before trusting the difference. A GIF that is not byte-identical is compared
+frame by frame, pixels and frame times.
 
 The images show KDE artwork: the wallpaper "Sub-Arctic" by Krystian Zajdel,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the Breeze theme,
