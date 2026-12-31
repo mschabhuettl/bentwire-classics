@@ -267,8 +267,19 @@ Some things look like faults and are what the originals say:
 - Earl (Agent 2.0) has no word balloon: his file turns it off.
 - Seven Office 2000 and Agent characters hold one sound that is pure silence.
 
-Not compared here: the composed pictures pixel by pixel and the frame data of the
-Office 97 and Microsoft Bob actors. bentwire's own converter tests cover those.
+bentwire's own converter tests compare more, for every source: frames, durations,
+branches with their probabilities, exits, states, the sound of each frame and the mouths.
+They compare the composed pictures pixel for pixel for the Agent characters and the eight
+bitmap actors of Office 97 and My Personal Tutor, whose 256 palette entries in the pack
+are those of the Office palette.
+
+Not compared with any original:
+
+- The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
+  among them). Their drawings are rasterised by bentwire's own rasteriser, at 1x and 2x;
+  nothing here renders them a second way.
+- The colours of the two Greetings Workshop actors, which are taken from `rocky-97`
+  because no source carries their palette.
 
 ## Screenshots and GIFs
 
