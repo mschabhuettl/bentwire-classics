@@ -16,7 +16,8 @@ All notable changes to the classics pack are documented here. The format follows
   characters of the tour are shorter, and the tour's GIF palette keeps the skin tones of
   Merlin's face. The seven PNGs and `say.gif` come out byte-identical and are unchanged.
   The pictures are not part of the release archive.
-- CI checks the pack with the released bentwire 0.17.0.
+- CI checks the pack with the released bentwire 0.17.0, and every week with the newest
+  bentwire release.
 
 ## [2026.12.1] - 2026-12-23
 
