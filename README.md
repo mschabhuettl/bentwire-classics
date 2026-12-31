@@ -246,8 +246,7 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
 
 - **Animations.** Every character has as many animations as its original, 2573 in all.
   The 25 Agent characters carry the same animation names with the same number of frames
-  in each (20662 frames); for the 15 Agent 2.0 characters every frame also has the
-  original's duration.
+  in each (20662 frames), and every frame has the original's duration.
 - **Sounds.** The originals hold 1198 sound entries. 1160 of them are distinct and
   playable, and these are the pack's 1160 sounds: decoded, each is equal to the original
   sample for sample. Of the other 38, 37 are exact duplicates inside one file, and one
@@ -280,13 +279,26 @@ They compare the composed pictures pixel for pixel for the Agent characters and 
 bitmap actors of Office 97 and My Personal Tutor, whose 256 palette entries in the pack
 are those of the Office palette.
 
-Not compared with any original:
+The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
+among them) are drawings that bentwire's own rasteriser turns into pixels. They were
+compared with a second rendering: the original drawings played by the GDI of Wine 10.0
+(not Microsoft's), all 20688 poses, at 1x and at 2x.
 
-- The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
-  among them). Their drawings are rasterised by bentwire's own rasteriser, at 1x and 2x;
-  nothing here renders them a second way.
-- The colours of the two Greetings Workshop actors, which are taken from `rocky-97`
-  because no source carries their palette.
+- Every pose shows the same shapes in the same colours at the same place; for no actor
+  does a shift by one pixel fit better.
+- The two renderings differ along the edges of shapes and lines: in 7.0 % of the drawn
+  pixels at 1x and 4.2 % at 2x. Away from edges the largest differing spot is 22 pixels
+  at 1x and 25 at 2x. Outlines come out slightly lighter in the pack (1 % fewer black
+  pixels over all actors, 13 % for the Office 97 dolphin).
+- Which of the two is closer to Windows 95 is not known; nothing here ran the original
+  program.
+- 29 poses of Clippit (Office 97) and Scribble contain text in Albertus Medium or
+  Courier New. Neither font is shipped, so the text is drawn in another typeface.
+- Both renderings place the parts of a pose by the same rule (edges truncated to whole
+  pixels), so this comparison does not test that rule.
+
+Not compared with any original: the colours of the two Greetings Workshop actors, which
+are taken from `rocky-97` because no source carries their palette.
 
 ## Screenshots and GIFs
 
