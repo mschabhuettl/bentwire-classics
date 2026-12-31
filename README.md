@@ -38,6 +38,7 @@ files.
 - [Licence](#licence)
 - [Characters](#characters)
 - [Install](#install)
+- [Troubleshooting](#troubleshooting)
 - [Regenerate](#regenerate)
 - [Fidelity](#fidelity)
 - [Screenshots and GIFs](#screenshots-and-gifs)
@@ -204,6 +205,26 @@ A git checkout in the same place works as well and is left alone by the command:
 ```sh
 git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentwire/characters/classics
 ```
+
+## Troubleshooting
+
+- **`downloading ... failed` on install.** The command needs `curl` and a connection to
+  github.com; see [Install](#install).
+- **A character is missing after the install.** `bentwire characters` lists what the
+  daemon found; the pack adds 61 ids. `bentwire doctor` reports on the character
+  folders and the Office balloon theme.
+- **An animation never ends, and later requests wait.** It is one of the endless loops
+  (see [Fidelity](#fidelity)). `bentwire stop --all` ends it.
+- **No sound.** Eight characters have none (see [CHARACTERS.md](CHARACTERS.md)). For the
+  others, `bentwire doctor` has a line on the sound output, and `sound_effects` must not
+  be `false` in bentwire's configuration.
+- **The mouth does not move.** Mouths move only with speech output (`bentwire speech on`,
+  which needs espeak-ng), and only for the characters with mouth pictures in
+  [CHARACTERS.md](CHARACTERS.md).
+- **Earl says nothing.** The Agent 2.0 Earl has his word balloon turned off in his own
+  file; `ask` still shows its balloon.
+- **Is my copy intact?** `./check.sh` in a git checkout checks every file against the
+  manifest and loads every character in a headless daemon.
 
 ## Regenerate
 

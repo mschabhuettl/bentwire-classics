@@ -11,6 +11,7 @@ All notable changes to the classics pack are documented here. The format follows
 - README, Fidelity: the pictures of the 26 vector actors compared with the original
   drawings played by Wine's GDI, all 20688 poses at 1x and 2x; frame durations compared
   for all 25 Agent characters.
+- README section "Troubleshooting".
 - README: `bentwire characters install classics` needs `curl` and `tar`; checked with the
   `.deb` and `.rpm` of bentwire 0.18.0.
 
