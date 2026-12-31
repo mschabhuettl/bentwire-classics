@@ -367,6 +367,12 @@ byte-identical, the others with the same frames, except that a single frame time
 differ by 50 ms or one run has an extra short frame. The script sets `balloon_font = "Tahoma"`, so the word balloons show
 Tahoma; without that setting they use fontconfig's fallback, see bentwire's README.
 
+Last compared with the released bentwire 0.18.0: the seven PNGs and five GIFs came out
+byte-identical, `drag.gif` with one frame time 50 ms longer and `tour.gif` with one extra
+short frame. One of three runs caught the panel before it had settled in `idle.png`; when
+a PNG differs, record again before trusting the difference. GIFs are compared frame by
+frame (pixels and frame times), not by file.
+
 The images show KDE artwork: the wallpaper "Sub-Arctic" by Krystian Zajdel,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the Breeze theme,
 icons and cursors of the KDE community. Details in bentwire's
