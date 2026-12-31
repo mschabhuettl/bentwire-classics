@@ -287,10 +287,10 @@ compared with a second rendering: the original drawings played by the GDI of Win
 - Every pose shows the same shapes in the same colours at the same place; for no actor
   does a shift by one pixel fit better.
 - The two renderings differ along the edges of shapes and lines: in 7.0 % of the drawn
-  pixels at 1x and 4.2 % at 2x. Away from edges the largest differing spot is 22 pixels
-  at 1x and 25 at 2x. Outlines come out slightly lighter in the pack (1 % fewer black
+  pixels at 1x and 4.2 % at 2x. Differences thicker than two pixels are rare: at most 22
+  pixels of one pose at 1x, and 25 at 2x, lie fully inside a differing area. Outlines come out slightly lighter in the pack (1 % fewer black
   pixels over all actors, 13 % for the Office 97 dolphin).
-- Which of the two is closer to Windows 95 is not known; nothing here ran the original
+- Which of the two is closer to Windows is not known; nothing here ran the original
   program.
 - 29 poses of Clippit (Office 97) and Scribble contain text in Albertus Medium or
   Courier New. Neither font is shipped, so the text is drawn in another typeface.
