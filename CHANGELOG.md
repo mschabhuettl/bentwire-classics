@@ -6,6 +6,12 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README section "Fidelity": what was compared between the originals and the pack
+  (animations, frames, sounds, regeneration and a full run in bentwire 0.17.0), and which
+  oddities come from the originals.
+
 ### Changed
 
 - Six GIFs in `screenshots/` recorded again with the released bentwire 0.14.0 (`hero`,

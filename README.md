@@ -39,6 +39,7 @@ files.
 - [Characters](#characters)
 - [Install](#install)
 - [Regenerate](#regenerate)
+- [Fidelity](#fidelity)
 - [Screenshots and GIFs](#screenshots-and-gifs)
 
 ## Gallery
@@ -228,6 +229,40 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 originals: the structure, the sounds, the links and every character in a headless
 `bentwired`. CI runs it with the released bentwire 0.17.0, and every week with the newest
 bentwire release.
+
+## Fidelity
+
+What the pack holds was compared with the original files, read a second time by parsers
+that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
+
+- **Animations.** Every character has as many animations as its original, 2573 in all.
+  The 25 Agent characters carry the same animation names with the same number of frames
+  in each (20662 frames); for the 15 Agent 2.0 characters every frame also has the
+  original's duration.
+- **Sounds.** The originals hold 1198 sound entries. 1160 of them are distinct and
+  playable, and these are the pack's 1160 sounds: decoded, each is equal to the original
+  sample for sample. Of the other 38, 37 are exact duplicates inside one file, and one
+  sound of Dot is too short for Microsoft Agent to play at all.
+- **No sound.** Check, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
+  (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
+- **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
+  `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.
+- **Playing.** In bentwire 0.17.0 all 61 characters load, speak in a balloon, ask with
+  buttons and open their menu, and all 2573 animations start; 2163 ran to their end
+  within the time allowed.
+
+Some things look like faults and are what the originals say:
+
+- 381 animations are endless loops (for example `Processing`, `Reading`, `Writing`, and
+  `Anim1` of most Microsoft Bob actors). They run until `bentwire stop`; requests queued
+  behind them wait.
+- Animations with random branches can take a different time on every run; a few idle
+  animations may go on for a minute or more.
+- Earl (Agent 2.0) has no word balloon: his file turns it off.
+- Seven Office 2000 and Agent characters hold one sound that is pure silence.
+
+Not compared here: the composed pictures pixel by pixel and the frame data of the
+Office 97 and Microsoft Bob actors. bentwire's own converter tests cover those.
 
 ## Screenshots and GIFs
 
