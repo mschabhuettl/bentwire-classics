@@ -309,9 +309,13 @@ compared with a second rendering: the original drawings played by the GDI of Win
 - Every pose shows the same shapes in the same colours at the same place; for no actor
   does a shift by one pixel fit better.
 - The two renderings differ along the edges of shapes and lines: in 7.0 % of the drawn
-  pixels at 1x and 4.2 % at 2x. Differences thicker than two pixels are rare: at most 22
-  pixels of one pose at 1x, and 25 at 2x, lie fully inside a differing area. Outlines come out slightly lighter in the pack (1 % fewer black
-  pixels over all actors, 13 % for the Office 97 dolphin).
+  pixels at 1x and 4.2 % at 2x. Differences thicker than two pixels are rare: leaving
+  the poses with text aside, at most 22 pixels of one pose at 1x, and 25 at 2x, lie
+  fully inside a differing area.
+- Outlines come out slightly lighter in the pack: 1 % fewer black pixels over all actors,
+  13 % for the Office 97 dolphin. Wine draws a pen two pixels wide 2.85 pixels thick on a
+  45 degree diagonal (2.03 on a horizontal or vertical line); bentwire's rule gives the
+  pen its width at every angle.
 - Which of the two is closer to Windows is not known; nothing here ran the original
   program.
 - 29 poses of Clippit (Office 97) and Scribble contain text in Albertus Medium or
@@ -362,7 +366,7 @@ Every GIF is recorded at output scale 2 and shows a 640x360 crop of the bottom r
 desktop (1280x720 pixels, sharp, not upscaled), with the panel, the tray icon and the
 clock. They are made by bentwire's `scripts/screenshots.sh --classics <this checkout> --all`,
 on a headless Plasma session with a fixed 1280x720 output, seed 1 and a frozen clock. The
-PNGs are byte-identical on every run. The GIFs are recorded in real time: some come out
+PNGs are byte-identical once the desktop has settled (see below). The GIFs are recorded in real time: some come out
 byte-identical, the others with the same frames, except that a single frame time can
 differ by 50 ms or one run has an extra short frame. The script sets `balloon_font = "Tahoma"`, so the word balloons show
 Tahoma; without that setting they use fontconfig's fallback, see bentwire's README.
