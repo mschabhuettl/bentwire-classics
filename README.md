@@ -227,7 +227,7 @@ git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentw
   file; `ask` still shows its balloon.
 - **Is my copy intact?** An installed pack was checked against the release's SHA-256 when
   it was downloaded. In a git checkout, `check.sh` (see [Regenerate](#regenerate)) tests
-  every `.bwc` archive and loads every character in a headless daemon.
+  every `.bwc` archive and plays every animation of every character in a headless daemon.
 
 ## Regenerate
 
@@ -259,7 +259,8 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
-`bentwired`. CI runs it with the released bentwire 0.18.0, and every week with the newest
+`bentwired`, where each one shows, plays every animation and says a sentence on the
+daemon's fake clock (about six minutes). CI runs it with the released bentwire 0.18.0, and every week with the newest
 bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
 

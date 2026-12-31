@@ -6,6 +6,12 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `check.sh` step 5: every character shows, plays each of its animations and says a
+  sentence in the headless daemon on its fake clock; a request that fails, or a show or
+  say that does not end, fails the check. CI runs it.
+
 ## [2027.01.0] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.18.0. 61 characters, every

@@ -9,7 +9,11 @@
 # 3. Links: every relative link and picture in the Markdown files exists.
 # 4. bentwire: the released daemon lists every character with its label and loads each one
 #    without a warning (bentwired --headless on a private session bus).
-# Needs python3 (3.11 or later), flac, unzip, dbus-run-session and the bentwire binaries.
+# 5. Play: every character shows, plays each of its animations and says a sentence, on the
+#    headless daemon's fake clock. A request must end, or, for an animation, still run
+#    after 60 fake seconds (the endless loops) and end when stopped.
+# Needs python3 (3.11 or later), flac, unzip, dbus-run-session, busctl and the bentwire
+# binaries.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 bin=${BENTWIRE_BIN:-}
@@ -224,6 +228,81 @@ warn=$(grep -c -v ' INFO ' "$tmp/daemon.log" || true)
 echo "  $got of $want characters listed, $dup duplicate labels, $warn warnings in the daemon log"
 if [ "$got" != "$want" ] || [ "$dup" != 0 ] || [ "$warn" != 0 ]; then
   grep -v ' INFO ' "$tmp/daemon.log" || true
+  exit 1
+fi
+echo "5. play"
+cat > "$tmp/play.sh" <<'SH'
+set -euo pipefail
+"$BIN/bentwired" --headless --seed 1 --characters "$ROOT" > "$LOG" 2>&1 &
+pid=$!
+for _ in $(seq 300); do "$BIN/bentwire" status > /dev/null 2>&1 && break; sleep 0.2; done
+rc=0
+python3 -I "$PLAY" "$BIN" "$LIST" || rc=$?
+"$BIN/bentwire" quit
+wait "$pid"
+exit "$rc"
+SH
+cat > "$tmp/play.py" <<'PY'
+import subprocess, sys, time
+from pathlib import Path
+
+cli = str(Path(sys.argv[1]) / "bentwire")
+ids = [line.split("\t")[0] for line in Path(sys.argv[2]).read_text().splitlines()]
+STEP, CAP = 10_000, 60_000  # fake milliseconds per step, and per request
+
+
+def advance():
+    subprocess.run(["busctl", "--user", "call", "org.bentwire.Agent", "/org/bentwire/Test",
+                    "org.bentwire.Test1", "Advance", "u", str(STEP)], check=True, capture_output=True)
+
+
+def request(*args):
+    """Run a waiting request on the fake clock: 0 it ended, 3 it was stopped at the cap."""
+    p = subprocess.Popen([cli, *args, "--wait"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    t = 0
+    while True:
+        try:
+            p.wait(timeout=0.02)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        if t >= CAP:
+            subprocess.run([cli, "stop"], check=True, capture_output=True)
+            t = -10**9  # stopped: only wait for the client now
+        advance()
+        t += STEP
+    return p.returncode, p.stderr.read().strip()
+
+
+errors = ended = stopped = 0
+t0 = time.time()
+for i in ids:
+    subprocess.run([cli, "select", i], check=True, capture_output=True)
+    names = subprocess.run([cli, "animations"], check=True, capture_output=True, text=True).stdout.split("\n")
+    todo = [("show",)] + [("play", n) for n in names if n] + [("say", "Hello.")]
+    before = ended
+    for args in todo:
+        rc, err = request(*args)
+        if rc == 0:
+            ended += 1
+        elif rc == 3 and args[0] == "play":
+            stopped += 1
+        else:
+            errors += 1
+            print(f"  FAIL {i}: {' '.join(args)}: exit {rc} {err}")
+    if ended - before < 3:  # show, say and at least one animation
+        errors += 1
+        print(f"  FAIL {i}: no animation ran to its end")
+print(f"  {len(ids)} characters: {ended} requests ended, {stopped} animations stopped after {CAP // 1000} s, {errors} errors ({time.time() - t0:.0f} s)")
+sys.exit(1 if errors else 0)
+PY
+env -i PATH="$PATH" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_DATA_DIRS="$tmp/none" \
+  LANG=C.UTF-8 BIN="$bin" ROOT="$tmp/root" LOG="$tmp/play.log" LIST="$tmp/list.tsv" PLAY="$tmp/play.py" \
+  dbus-run-session -- bash "$tmp/play.sh" || { grep -v ' INFO ' "$tmp/play.log" || true; exit 1; }
+warn=$(grep -c -v ' INFO ' "$tmp/play.log" || true)
+echo "  $warn warnings in the daemon log"
+if [ "$warn" != 0 ]; then
+  grep -v ' INFO ' "$tmp/play.log"
   exit 1
 fi
 echo "all checks passed"
