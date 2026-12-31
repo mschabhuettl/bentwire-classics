@@ -260,7 +260,9 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
 `bentwired`, where each one shows, plays every animation and says a sentence on the
-daemon's fake clock (about six minutes). CI runs it with the released bentwire 0.18.0, and every week with the newest
+daemon's fake clock (about six minutes). An animation still running after about 60 seconds
+of that clock is stopped, so the step finds requests that fail and warnings in the log, not
+an animation that has become endless. CI runs it with the released bentwire 0.18.0, and every week with the newest
 bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
 

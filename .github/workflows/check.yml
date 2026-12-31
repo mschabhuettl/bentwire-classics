@@ -21,6 +21,7 @@ jobs:
   check:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: Install tools
@@ -59,6 +60,7 @@ jobs:
     # The pack against the newest bentwire release, whatever its version.
     if: github.event_name != 'push' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: Install tools

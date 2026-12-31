@@ -8,9 +8,10 @@ All notable changes to the classics pack are documented here. The format follows
 
 ### Added
 
-- `check.sh` step 5: every character shows, plays each of its animations and says a
-  sentence in the headless daemon on its fake clock; a request that fails, or a show or
-  say that does not end, fails the check. CI runs it.
+- `check.sh` step 5: every character shows, plays each animation of its manifest (and
+  each group of an Office 97 actor) and says a sentence in the headless daemon on its
+  fake clock. A request that fails, a warning in the log, or a listing that differs from
+  the manifest fails the check. CI runs it; it needs `busctl`.
 
 ## [2027.01.0] - 2027-01-01
 

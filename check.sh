@@ -9,9 +9,10 @@
 # 3. Links: every relative link and picture in the Markdown files exists.
 # 4. bentwire: the released daemon lists every character with its label and loads each one
 #    without a warning (bentwired --headless on a private session bus).
-# 5. Play: every character shows, plays each of its animations and says a sentence, on the
-#    headless daemon's fake clock. A request must end, or, for an animation, still run
-#    after 60 fake seconds (the endless loops) and end when stopped.
+# 5. Play: every character shows, plays each animation of its character.toml (and each
+#    group of an Office 97 actor) and says a sentence, on the headless daemon's fake
+#    clock. An animation still running after about 60 fake seconds is stopped, so this
+#    finds requests that fail and warnings, not an animation that has become endless.
 # Needs python3 (3.11 or later), flac, unzip, dbus-run-session, busctl and the bentwire
 # binaries.
 set -euo pipefail
@@ -237,51 +238,75 @@ set -euo pipefail
 pid=$!
 for _ in $(seq 300); do "$BIN/bentwire" status > /dev/null 2>&1 && break; sleep 0.2; done
 rc=0
-python3 -I "$PLAY" "$BIN" "$LIST" || rc=$?
-"$BIN/bentwire" quit
-wait "$pid"
+python3 -I -u "$PLAY" "$BIN" "$LIST" "$HERE" || rc=$?
+timeout 30 "$BIN/bentwire" quit || kill "$pid"
+wait "$pid" || rc=1
 exit "$rc"
 SH
 cat > "$tmp/play.py" <<'PY'
-import subprocess, sys, time
+import subprocess, sys, time, tomllib, zipfile
 from pathlib import Path
 
 cli = str(Path(sys.argv[1]) / "bentwire")
 ids = [line.split("\t")[0] for line in Path(sys.argv[2]).read_text().splitlines()]
-STEP, CAP = 10_000, 60_000  # fake milliseconds per step, and per request
+pack = Path(sys.argv[3])
+STEP, CAP = 10_000, 60_000  # fake milliseconds per step, and before an animation is stopped
+REAL = 120  # real seconds one request may take
+
+
+def run(*cmd):
+    return subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=60).stdout
 
 
 def advance():
-    subprocess.run(["busctl", "--user", "call", "org.bentwire.Agent", "/org/bentwire/Test",
-                    "org.bentwire.Test1", "Advance", "u", str(STEP)], check=True, capture_output=True)
+    run("busctl", "--user", "call", "org.bentwire.Agent", "/org/bentwire/Test",
+        "org.bentwire.Test1", "Advance", "u", str(STEP))
 
 
 def request(*args):
-    """Run a waiting request on the fake clock: 0 it ended, 3 it was stopped at the cap."""
+    """Run a waiting request on the fake clock; an animation is stopped after CAP.
+
+    The cap counts from the start of the client, so on a slow machine a stop can come
+    early: it is repeated every CAP, and only changes "ended" into "stopped".
+    """
     p = subprocess.Popen([cli, *args, "--wait"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    t = 0
+    t, t0 = 0, time.monotonic()
     while True:
         try:
             p.wait(timeout=0.02)
             break
         except subprocess.TimeoutExpired:
             pass
-        if t >= CAP:
-            subprocess.run([cli, "stop"], check=True, capture_output=True)
-            t = -10**9  # stopped: only wait for the client now
+        if time.monotonic() - t0 > REAL:
+            p.kill()
+            sys.exit(f"  FAIL {' '.join(args)}: not over after {REAL} s")
+        if t >= CAP and args[0] == "play":
+            run(cli, "stop")
+            t = 0
         advance()
         t += STEP
     return p.returncode, p.stderr.read().strip()
 
 
-errors = ended = stopped = 0
+errors = ended = stopped = animations = groups = 0
 t0 = time.time()
 for i in ids:
-    subprocess.run([cli, "select", i], check=True, capture_output=True)
-    names = subprocess.run([cli, "animations"], check=True, capture_output=True, text=True).stdout.split("\n")
-    todo = [("show",)] + [("play", n) for n in names if n] + [("say", "Hello.")]
+    with zipfile.ZipFile(pack / f"{i}.bwc") as z:
+        m = tomllib.loads(z.read("character.toml").decode())
+    own = [a["name"] for a in m["animations"]]
+    lower = {n.lower() for n in own}
+    # bentwire lists the animations of the manifest, then the groups of an Office 97 actor.
+    extra = [g for g in m.get("states", {}) if g.lower() not in lower] if m["family"] == "office97" else []
+    run(cli, "select", i)
+    names = run(cli, "animations").splitlines()
+    if names[:len(own)] != own or sorted(names[len(own):]) != sorted(extra):
+        errors += 1
+        print(f"  FAIL {i}: bentwire lists other animations than character.toml")
+        continue
+    animations += len(own)
+    groups += len(names) - len(own)
     before = ended
-    for args in todo:
+    for args in [("show",)] + [("play", n) for n in names] + [("say", "Hello.")]:
         rc, err = request(*args)
         if rc == 0:
             ended += 1
@@ -293,11 +318,12 @@ for i in ids:
     if ended - before < 3:  # show, say and at least one animation
         errors += 1
         print(f"  FAIL {i}: no animation ran to its end")
-print(f"  {len(ids)} characters: {ended} requests ended, {stopped} animations stopped after {CAP // 1000} s, {errors} errors ({time.time() - t0:.0f} s)")
+print(f"  {len(ids)} characters, {animations} animations and {groups} groups: {ended} requests ended, "
+      f"{stopped} stopped, {errors} errors ({time.time() - t0:.0f} s)")
 sys.exit(1 if errors else 0)
 PY
 env -i PATH="$PATH" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_DATA_DIRS="$tmp/none" \
-  LANG=C.UTF-8 BIN="$bin" ROOT="$tmp/root" LOG="$tmp/play.log" LIST="$tmp/list.tsv" PLAY="$tmp/play.py" \
+  LANG=C.UTF-8 BIN="$bin" ROOT="$tmp/root" LOG="$tmp/play.log" LIST="$tmp/list.tsv" PLAY="$tmp/play.py" HERE="$here" \
   dbus-run-session -- bash "$tmp/play.sh" || { grep -v ' INFO ' "$tmp/play.log" || true; exit 1; }
 warn=$(grep -c -v ' INFO ' "$tmp/play.log" || true)
 echo "  $warn warnings in the daemon log"
