@@ -6,9 +6,15 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2027.01.4] - 2027-01-01
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.18.1. 61 characters, every
+`.bwc`, the balloon theme and every picture unchanged; this release changes the
+documentation and the checks.
+
 ### Added
 
-- `loops.sh` writes a new never-ending animation into `loops.txt` only with
+- `loops.sh` adds a never-ending animation to an existing `loops.txt` only with
   `--accept-new-endless`, so a broken conversion is not listed by accident.
 - `check.sh` fails if the counts of never-ending and long-running animations in the
   README are not those of `loops.txt`.
@@ -257,7 +263,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.3...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.4...HEAD
+[2027.01.4]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.3...2027.01.4
 [2027.01.3]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.2...2027.01.3
 [2027.01.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.1...2027.01.2
 [2027.01.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.0...2027.01.1
