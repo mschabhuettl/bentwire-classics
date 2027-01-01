@@ -268,8 +268,8 @@ the frames of the `.bwc` files and the check compares with them, lists the anima
 after about 60 seconds of that clock: the 381 that never end, which fail the check if
 they end before that, and 28 that can run very long or for ever by chance, about which the check
 says nothing. Every other animation has to end within 1800 seconds, so one that has
-become endless fails the check (first as a `loops.txt` that is not current: look at its diff
-before committing a new one). A group of an Office 97 actor picks one of its animations
+become endless fails the check: first as a `loops.txt` that is not current, and `loops.sh`
+writes a new never-ending animation into the list only when it is told to accept it. A group of an Office 97 actor picks one of its animations
 at random and is stopped after about 60 seconds like a listed one. CI runs it with the
 released bentwire 0.18.1, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
@@ -306,7 +306,8 @@ Some things look like faults and are what the originals say:
   behind them wait, and the stop drops them too.
 - Animations with random branches can take a different time on every run. 28 of them go on
   for ten minutes or more in more than one play of a thousand (`loops.txt` marks them
-  `long`; `loops.sh` counts them by playing the branch probabilities 10000 times each). Four of these
+  `long`; `loops.sh` counts them by playing the branch probabilities 10000 times each, and
+  one of the 28, `IdleLeansAgainstWall` of F1, is only just over that line). Four of these
   can end within seconds or never, depending on one branch: `Idle(9)` of Rocky,
   `Processing.2` of Rocky of Office 97, `Thinking` of Scribble and `Anim5` of Shelly.
   The original files say so: whether one random branch is taken decides if play enters a
@@ -329,7 +330,15 @@ are those of the Office palette. For the 36 actors of Office 97, Microsoft Bob a
 the other `.ACT` files, the durations and branches were read once more from the files of
 this pack and compared with what a second reader of the format (a Python prototype, not
 bentwire's converter) takes from the originals: all 39559 frame durations and all 7212
-branches, with target and probability or condition, are equal.
+branches, with target and probability or condition, are equal, and all 3164 sound
+commands sit on the same frames with the same sound and argument (two sounds of Will of
+Office 97 are duplicates and share one file). The same for 21 of the 25 Agent characters:
+858 animations, 16242 frame durations, 1272 branches, the exit of every frame and which
+frames carry a sound are equal; for the twelve Agent 2.0 files among them also the return
+animations and which sound it is, except that Dot's unplayable sound is gone from 23
+frames and two of Merlin's are duplicates. Not covered are Genie, Peedy and Robby, of
+which the second reader has only the `.acf` editions (their 41 animations there are
+equal), and Ozzar, of which it read another copy (104 of 106 animations, equal).
 
 The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
 among them) are drawings that bentwire's own rasteriser turns into pixels. They were

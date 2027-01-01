@@ -6,6 +6,15 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `loops.sh` writes a new never-ending animation into `loops.txt` only with
+  `--accept-new-endless`, so a broken conversion is not listed by accident.
+- `check.sh` fails if the counts of never-ending and long-running animations in the
+  README are not those of `loops.txt`.
+- README: the frame sounds of the `.ACT` actors and the durations, branches, exits and
+  sounds of 21 Agent characters compared with a second reader of the format.
+
 ## [2027.01.3] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.18.1. 61 characters, every
