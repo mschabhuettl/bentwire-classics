@@ -1,0 +1,420 @@
+# Animations that check.sh stops after about 60 seconds of the fake clock instead of
+# waiting for their end. One per line: character id, a tab, animation name.
+#
+# Without a third field: no path through the frames reaches the end, so the animation
+# repeats until it is stopped (a bentwire run of the whole pack agrees: each was still
+# running after 1800 seconds). Such an animation must not end by itself in the check.
+#
+# With "long": the end is reachable, but the random branches can keep the animation
+# running for a very long time or for ever. Of 200000 plays simulated with the
+# branch probabilities of the frames, more than 200 ran longer than 600 seconds. The
+# check does not say whether these end.
+al-15	Processing
+al-15	Reading
+al-15	Writing
+baud-bob	Anim13
+baud-bob	Anim20
+baud-bob	Anim21
+baud-bob	Anim24
+blythe-bob	Anim1
+blythe-bob	Anim13
+blythe-bob	Anim21
+blythe-bob	Anim22
+blythe-bob	Anim23
+blythe-bob	Anim24
+chaos-bob	Anim1
+chaos-bob	Anim13
+chaos-bob	Anim21
+chaos-bob	Anim22
+chaos-bob	Anim23
+chaos-bob	Anim24
+chaz-bob	Anim1
+chaz-bob	Anim13
+chaz-bob	Anim21
+chaz-bob	Anim22
+chaz-bob	Anim23
+chaz-bob	Anim24
+chaz-bob	Anim26
+clippit-97	Idle1_1
+clippit-97	Searching
+clippit-97	Writing
+clippit-97	Processing
+clippit-97	Thinking.1
+clippit-97	Thinking.2
+clippit-97	Thinking.3
+clippit-97	Hearing_1
+clippit-97	GetArtsy
+clippit-97	GetTechy
+clippit-97	CheckingSomething
+clippit-97	Save
+clippit	Hearing_1
+clippit	Processing
+clippit	CheckingSomething
+clippit	Searching
+clippit	Thinking
+clippit	Writing
+clippit	GetTechy
+courtney	Searching
+courtney	Thinking
+courtney	Uncertain
+courtney	Idle (1)
+dolphin-97	Writing
+dolphin-97	Processing
+dolphin-97	Thinking
+dolphin-97	Hearing_1
+dolphin-97	GetTechy
+dolphin-97	CheckingSomething
+dot-97	Idle1_1
+dot-97	Searching
+dot-97	Writing
+dot-97	Processing
+dot-97	Thinking
+dot-97	Hearing_1
+dot-97	GetArtsy
+dot-97	GetTechy
+dot-97	CheckingSomething
+dot-97	Save
+dot-97	Anim120
+dot-bob	Anim1
+dot-bob	Anim13
+dot-bob	Anim22
+dot-bob	Anim23
+dot-bob	Anim24
+dot-bob	Anim26
+dot	Searching
+dot	Processing
+dot	Thinking
+dot	Hearing_1
+dot	GetArtsy
+dot	Idle1_1
+dot	GetTechy
+dot	Save
+dot	Writing
+dot	CheckingSomething
+earl-97	Searching
+earl-97	Writing
+earl-97	Processing
+earl-97	Thinking
+earl-97	Hearing_1
+earl-97	GetTechy
+earl-97	CheckingSomething
+earl-97	Save.1
+earl-97	Save.2
+earl	Idle (4)
+earl	CheckingSomething
+earl	ListensToComputer
+earl	Searching
+earl	Writing
+earl	Thinking
+f1	Writing
+f1	IdleLowersBrows
+f1	Processing
+f1	GetTechy
+f1	Hearing_1
+f1	Searching
+f1	CheckingSomething
+genie	Idle3_2
+genie	Hearing_4
+genie	Hearing_1
+genie	Hearing_2
+genie	Hearing_3
+genie	Processing
+genie	Searching
+genie	Writing
+genie	Reading
+genie	Thinking
+genius-97	Searching
+genius-97	Writing
+genius-97	Processing
+genius-97	Thinking
+genius-97	Hearing_1
+genius-97	GetArtsy
+genius-97	GetTechy
+genius-97	CheckingSomething
+hank-bob	Anim1
+hank-bob	Anim10006
+hank-bob	Anim10012
+hopper-bob	Anim1
+hopper-bob	Anim21
+hopper-bob	Anim22
+hopper-bob	Anim23
+hopper-bob	Anim24
+hoverbot-97	Searching
+hoverbot-97	Writing
+hoverbot-97	Processing.1
+hoverbot-97	Processing.2
+hoverbot-97	Thinking
+hoverbot-97	Hearing_1
+hoverbot-97	GetArtsy
+hoverbot-97	GetTechy
+hoverbot-97	CheckingSomething
+hoverbot-97	Save
+java-bob	Anim1
+java-bob	Anim13
+java-bob	Anim21
+java-bob	Anim22
+java-bob	Anim23
+java-bob	Anim24
+java-bob	Anim26
+lexx-bob	Anim1
+lexx-bob	Anim13
+lexx-bob	Anim22
+lexx-bob	Anim23
+lexx-bob	Anim24
+lexx-bob	Anim26
+logo-97	Idle1_1
+logo-97	Searching
+logo-97	Processing
+logo-97	Thinking
+logo-97	GetArtsy
+logo-97	GetTechy
+logo-97	CheckingSomething
+logo-97	Save
+logo	Save
+logo	Searching
+logo	Processing
+logo	Thinking
+logo	CheckingSomething
+lucy-bob	Anim1
+lucy-bob	Anim13
+lucy-bob	Anim20.1
+lucy-bob	Anim20.2
+lucy-bob	Anim21
+lucy-bob	Anim22.1
+lucy-bob	Anim22.2
+lucy-bob	Anim23
+lucy-bob	Anim24.1
+lucy-bob	Anim24.2
+lucy-bob	Anim26
+merlin-15	Processing
+merlin-15	Searching
+merlin-15	Reading
+merlin-15	Writing
+merlin	Hearing_4
+merlin	Hearing_1
+merlin	Hearing_2
+merlin	Hearing_3
+merlin	Processing
+merlin	Thinking
+merlin	Searching
+merlin	Idle3_2
+merlin	Reading
+merlin	Writing
+mnature-97	Searching
+mnature-97	Writing
+mnature-97	Processing
+mnature-97	Hearing_1
+mnature-97	GetArtsy
+mnature-97	GetTechy
+mnature-97	CheckingSomething
+mnature	GetTechy
+mnature	GetArtsy
+mnature	Writing
+mnature	Processing
+mnature	Searching
+mnature	CheckingSomething
+mnature	Hearing_1
+offcat	Searching
+offcat	Writing
+offcat	CheckingSomething
+offcat	GetTechy
+offcat	Idle1_1
+offcat	Thinking
+offcat	Processing
+offlady-97	Searching
+offlady-97	Writing
+offlady-97	Thinking
+offlady-97	Hearing_1
+offlady-97	CheckingSomething
+orby-bob	Anim1
+orby-bob	Anim13
+orby-bob	Anim21
+orby-bob	Anim22
+orby-bob	Anim23
+orby-bob	Anim24
+orby-bob	Anim26
+ozzar-15	Processing2
+ozzar-15	Writing
+ozzar-15	Searching
+ozzar-15	Processing
+ozzar-15	Reading
+peedy	Hearing_1
+peedy	Hearing_2
+peedy	Idle3_3
+peedy	Writing
+peedy	Searching
+peedy	Reading
+peedy	Processing
+peedy	Idle3_2
+peedy	Hearing_3
+peedy	Thinking
+powerpup-97	Searching
+powerpup-97	Writing
+powerpup-97	Processing
+powerpup-97	Thinking
+powerpup-97	Hearing_1
+powerpup-97	GetArtsy
+powerpup-97	GetTechy
+powerpup-97	CheckingSomething
+powerpup-97	Save
+robby	Processing
+robby	Hearing_1
+robby	Hearing_2
+robby	Hearing_3
+robby	Hearing_4
+robby	Searching
+robby	Reading
+robby	Writing
+robby	Idle3_2
+robby	Thinking
+robot-97	Searching
+robot-97	Writing
+robot-97	Processing
+robot-97	Thinking.2
+robot-97	Hearing_1
+robot-97	GetTechy
+robot-97	CheckingSomething
+rocky-97	Idle1_1
+rocky-97	Searching
+rocky-97	Writing
+rocky-97	Processing.1
+rocky-97	Thinking
+rocky-97	Hearing_1
+rocky-97	GetTechy
+rocky-97	CheckingSomething
+rocky-97	Save
+rocky-97	Anim122.1
+rocky-earlygreetings-act	Anim1
+rocky-earlygreetings-act	Anim13
+rocky-earlygreetings-act	Anim20.1
+rocky-earlygreetings-act	Anim20.2
+rocky-earlygreetings-act	Anim23
+rocky-earlygreetings-act	Anim30
+rocky-earlygreetings-act	Anim200
+rocky-earlygreetings-act	Anim201
+rocky-earlygreetings-act	Anim202
+rocky-earlygreetings-act	Anim203
+rocky-earlygreetings-act	Anim205
+rocky-greetings-act	Anim1
+rocky-greetings-act	Anim13
+rocky-greetings-act	Anim20.1
+rocky-greetings-act	Anim20.2
+rocky-greetings-act	Anim23
+rocky-greetings-act	Anim30
+rocky-greetings-act	Anim200
+rocky-greetings-act	Anim201
+rocky-greetings-act	Anim202
+rocky-greetings-act	Anim203
+rocky-greetings-act	Anim205
+rocky-greetings-act	Anim304
+rocky	Hearing_1
+rocky	Thinking
+rocky	Processing
+rocky	Writing
+rocky	DeepIdle1
+rocky	CheckingSomething
+rocky	Searching
+rocky	GetTechy
+rover-bob	Anim1
+rover-bob	Anim13
+rover-bob	Anim21
+rover-bob	Anim22
+rover-bob	Anim23
+rover-bob	Anim24
+rover-bob	Anim26
+rover	Searching
+rover	Sports
+rover	Books
+rover	Shopping
+rover	Travel
+rover	Money
+rover	Celebrity
+rover	Idle
+rover	ImageSearching
+ruby-bob	Anim5.2
+ruby-bob	Anim13
+ruby-bob	Anim21
+ruby-bob	Anim22
+ruby-bob	Anim23
+ruby-bob	Anim24
+scribble-97	Idle1_1
+scribble-97	Searching
+scribble-97	Writing
+scribble-97	Processing
+scribble-97	Hearing_1
+scribble-97	GetTechy
+scribble-97	CheckingSomething.1
+scribble-97	CheckingSomething.2
+scribble-97	Save
+scuzz-bob	Anim13
+scuzz-bob	Anim21
+scuzz-bob	Anim22
+scuzz-bob	Anim23
+scuzz-bob	Anim24
+scuzz-bob	Anim26
+shelly-bob	Anim1
+shelly-bob	Anim13
+shelly-bob	Anim21
+shelly-bob	Anim22
+shelly-bob	Anim23
+spaceman-15	Processing
+tutor-act	Anim1
+tutor-act	Anim30
+tutor-act	Anim201
+tutor-act	Anim404
+tutor-act	Anim405
+tutor-act	Anim422
+tutor-act	Anim423
+will-97	Idle1_1
+will-97	Searching
+will-97	Writing
+will-97	Processing
+will-97	Thinking
+will-97	Hearing_1
+will-97	GetArtsy
+will-97	GetTechy
+will-97	Save
+will-bob	Anim1
+will-bob	Anim13
+will-bob	Anim21
+will-bob	Anim22
+will-bob	Anim23
+will-bob	Anim26
+worm-bob	Anim21
+worm-bob	Anim22
+worm-bob	Anim24
+worm-bob	Anim26
+zspeaker-bob	Anim1
+zspeaker-bob	Anim13
+zspeaker-bob	Anim21
+zspeaker-bob	Anim22
+zspeaker-bob	Anim23
+zspeaker-bob	Anim24
+baud-bob	Anim1	long
+blythe-bob	Anim26	long
+chaos-bob	Anim26	long
+chaz-bob	Anim20	long
+clippit	IdleFingerTap	long
+clippit	IdleRopePile	long
+earl	Idle (2)	long
+earl	Idle (3)	long
+f1	IdleLooksAtUser	long
+f1	IdleLeansAgainstWall	long
+f1	IdleHeadPatting	long
+hopper-bob	Anim20	long
+hopper-bob	Anim26	long
+hoverbot-97	Idle1_1	long
+lexx-bob	Anim20	long
+lucy-bob	Anim20.3	long
+offcat	DeepIdleA	long
+robot-97	Idle1_1.8	long
+robot-97	Idle1_1.12	long
+rocky-97	Processing.2	long
+rocky	Idle(8)	long
+rocky	Idle(9)	long
+ruby-bob	Anim1	long
+scribble-97	Thinking	long
+scuzz-bob	Anim1	long
+shelly-bob	Anim5	long
+worm-bob	Anim1	long
+worm-bob	Anim23	long

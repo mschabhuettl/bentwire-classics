@@ -11,8 +11,9 @@
 #    without a warning (bentwired --headless on a private session bus).
 # 5. Play: every character shows, plays each animation of its character.toml (and each
 #    group of an Office 97 actor) and says a sentence, on the headless daemon's fake
-#    clock. An animation still running after about 60 fake seconds is stopped, so this
-#    finds requests that fail and warnings, not an animation that has become endless.
+#    clock. The animations listed in loops.txt (those that never end, and those that
+#    can run very long by chance) are stopped after about 60 fake seconds, as is a group;
+#    any other animation has to end within 1800, and one listed as never ending must not.
 # Needs python3 (3.11 or later), flac, unzip, dbus-run-session, busctl and the bentwire
 # binaries.
 set -euo pipefail
@@ -238,7 +239,7 @@ set -euo pipefail
 pid=$!
 for _ in $(seq 300); do "$BIN/bentwire" status > /dev/null 2>&1 && break; sleep 0.2; done
 rc=0
-python3 -I -u "$PLAY" "$BIN" "$LIST" "$HERE" || rc=$?
+python3 -I -u "$PLAY" "$BIN" "$LIST" "$HERE" "$HERE/loops.txt" || rc=$?
 timeout 30 "$BIN/bentwire" quit || kill "$pid"
 wait "$pid" || rc=1
 exit "$rc"
@@ -250,7 +251,17 @@ from pathlib import Path
 cli = str(Path(sys.argv[1]) / "bentwire")
 ids = [line.split("\t")[0] for line in Path(sys.argv[2]).read_text().splitlines()]
 pack = Path(sys.argv[3])
-STEP, CAP = 10_000, 60_000  # fake milliseconds per step, and before an animation is stopped
+STEP, CAP = 10_000, 60_000  # fake milliseconds per step, and before a listed animation or a group is stopped
+LONG = 1_800_000  # fake milliseconds within which every other animation has to end
+# loops.txt: (id, animation) -> True if it never ends, False if it can run long by chance
+loops = {}
+for line in Path(sys.argv[4]).read_text().splitlines():
+    f = line.split("\t")
+    if not line or line.startswith("#"):
+        continue
+    if len(f) not in (2, 3) or f[2:] not in ([], ["long"]) or tuple(f[:2]) in loops:
+        sys.exit(f"  FAIL loops.txt: bad or repeated line: {line}")
+    loops[tuple(f[:2])] = len(f) == 2
 REAL = 120  # real seconds one request may take
 
 
@@ -263,11 +274,11 @@ def advance():
         "org.bentwire.Test1", "Advance", "u", str(STEP))
 
 
-def request(*args):
-    """Run a waiting request on the fake clock; an animation is stopped after CAP.
+def request(*args, cap=CAP):
+    """Run a waiting request on the fake clock; an animation is stopped after cap.
 
     The cap counts from the start of the client, so on a slow machine a stop can come
-    early: it is repeated every CAP, and only changes "ended" into "stopped".
+    early, before the request has started: it is repeated every cap.
     """
     p = subprocess.Popen([cli, *args, "--wait"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     t, t0 = 0, time.monotonic()
@@ -280,7 +291,7 @@ def request(*args):
         if time.monotonic() - t0 > REAL:
             p.kill()
             sys.exit(f"  FAIL {' '.join(args)}: not over after {REAL} s")
-        if t >= CAP and args[0] == "play":
+        if t >= cap and args[0] == "play":
             run(cli, "stop")
             t = 0
         advance()
@@ -306,10 +317,21 @@ for i in ids:
     animations += len(own)
     groups += len(names) - len(own)
     before = ended
+    for n in sorted({n for j, n in loops if j == i} - set(own)):
+        errors += 1
+        print(f"  FAIL {i}: loops.txt names {n}, which character.toml does not have")
     for args in [("show",)] + [("play", n) for n in names] + [("say", "Hello.")]:
-        rc, err = request(*args)
-        if rc == 0:
+        # Only an animation of the manifest that is not listed has to end by itself.
+        must_end = args[0] == "play" and args[1] in own and (i, args[1]) not in loops
+        rc, err = request(*args, cap=LONG if must_end else CAP)
+        if rc == 0 and args[0] == "play" and loops.get((i, args[1])):
+            errors += 1
+            print(f"  FAIL {i}: {args[1]} ends, and loops.txt says it never does")
+        elif rc == 0:
             ended += 1
+        elif rc == 3 and must_end:
+            errors += 1
+            print(f"  FAIL {i}: {args[1]} does not end within {LONG // 1000} fake seconds and is not in loops.txt ({err})")
         elif rc == 3 and args[0] == "play":
             stopped += 1
         else:
@@ -318,6 +340,9 @@ for i in ids:
     if ended - before < 3:  # show, say and at least one animation
         errors += 1
         print(f"  FAIL {i}: no animation ran to its end")
+for j in sorted({j for j, n in loops} - set(ids)):
+    errors += 1
+    print(f"  FAIL loops.txt names the character {j}, which the pack does not have")
 print(f"  {len(ids)} characters, {animations} animations and {groups} groups: {ended} requests ended, "
       f"{stopped} stopped, {errors} errors ({time.time() - t0:.0f} s)")
 sys.exit(1 if errors else 0)
