@@ -14,6 +14,7 @@ All notable changes to the classics pack are documented here. The format follows
   the manifest fails the check. CI runs it; it needs `busctl`.
 - README: the full run of all animations and the gallery pictures repeated with bentwire
   0.18.0; no picture changed.
+- README, Fidelity: how much the untested placement rule of the vector actors matters.
 
 ## [2027.01.0] - 2027-01-01
 

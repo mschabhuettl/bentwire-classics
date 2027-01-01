@@ -331,7 +331,10 @@ actor; frames share poses.
   Courier New. Neither font is shipped: the pack draws the text in Tahoma, Wine in its own
   substitute, so these poses cannot be compared.
 - Both renderings place the parts of a pose by the same rule (edges truncated to whole
-  pixels), so this comparison does not test that rule.
+  pixels), so this comparison does not test that rule. It is an open point in bentwire's
+  format notes, and it is not small: with edges rounded to the nearest pixel instead,
+  16558 of the 20688 poses come out differently, in 5.4 % of the drawn pixels at 1x and
+  2.5 % at 2x. Which rule the original program used is not known.
 
 The two Greetings Workshop actors are the weakest point: no source carries their palette,
 so their colours are taken from `rocky-97`, and bentwire's tests compare their pictures
