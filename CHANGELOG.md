@@ -9,8 +9,8 @@ All notable changes to the classics pack are documented here. The format follows
 ## [2027.01.5] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.20.0. 61 characters. One
-character changed, `scribble-97`; the other 60 `.bwc`, the balloon theme and every
-picture are unchanged.
+character changed, `scribble-97`; the other 60 `.bwc`, the balloon theme and the
+pictures in `gallery/` and `screenshots/` are unchanged.
 
 ### Changed
 

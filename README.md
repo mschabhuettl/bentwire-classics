@@ -153,8 +153,9 @@ SHA-256 of every source file.
 
 The text in 29 poses is drawn by bentwire's converter with two free fonts that come with
 bentwire: Wine's Tahoma replacement (LGPL-2.1 or later) and Liberation Mono (SIL OFL 1.1).
-The pack holds only pictures of that text and no font file. The OFL says that its terms
-do not apply to documents made with the font, so the pack needs no notice file for it.
+The pack holds only pictures of that text and no font file. The OFL asks for
+its notice with copies of the font, and says that the requirement to stay under the OFL
+does not apply to documents made with the font, so the pack needs no notice file for it.
 
 Built with AI assistance. Contains no AI.
 
@@ -313,7 +314,7 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
 - **Playing.** In bentwire 0.20.0 all 61 characters load, ask with buttons and open
   their menu, and 60 speak in a word balloon (Earl's file turns his off). All 2573
   animations start; 2155 ran to their end within the time allowed (2151 in 0.18.0, 2163 in 0.17.0; every
-  animation that ended in only one of the two runs has branches).
+  animation that ended in only one of two of these runs has branches).
 
 Some things look like faults and are what the originals say:
 
@@ -453,12 +454,12 @@ desktop (1280x720 pixels, sharp, not upscaled), with the panel, the tray icon an
 clock. They are made by bentwire's `scripts/screenshots.sh --classics <this checkout> --all`,
 on a headless Plasma session with a fixed 1280x720 output, seed 1 and a frozen clock. The
 PNGs are byte-identical once the desktop has settled (see below). The GIFs are recorded in real time: some come out
-byte-identical, the others with the same frames, except that a single frame time can
-differ by 50 ms or one run has an extra short frame. The script sets `balloon_font = "Tahoma"`, so the word balloons show
+byte-identical, the others with the same frames, except that frame times can differ
+(mostly by 50 ms) and a run can catch a short frame more or fewer. The script sets `balloon_font = "Tahoma"`, so the word balloons show
 Tahoma; without that setting they use fontconfig's fallback, see bentwire's README.
 
-Last compared with the released bentwire 0.20.0, in two runs: the seven PNGs and six of
-the GIFs came out byte-identical (`menu.gif` in one run with one frame time 50 ms
+Last compared with the released bentwire 0.20.0: the seven PNGs, recorded once, and six of
+the GIFs, recorded twice, came out byte-identical (`menu.gif` in one run with one frame time 50 ms
 longer). `tour.gif` did not: both runs caught the short frames between two characters
 differently (one run has a frame fewer), and some frame times differ. No picture was replaced. With bentwire
 0.18.0 one of three runs caught the panel before it had settled in `idle.png`; its script
