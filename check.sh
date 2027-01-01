@@ -16,7 +16,8 @@
 #    those that can run very long by chance) are stopped after about 60 fake seconds, as
 #    is a group; any other animation has to end within 1800, and one listed as never
 #    ending must not.
-#    Before that, loops.txt has to be what loops.sh makes of the .bwc files.
+#    Before that, loops.txt has to be what loops.sh makes of the .bwc files, and the
+#    README has to give its two counts.
 # Needs python3 (3.11 or later), flac, unzip, dbus-run-session, busctl and the bentwire
 # binaries.
 set -euo pipefail
@@ -238,8 +239,8 @@ fi
 echo "5. play"
 "$here/loops.sh" --check
 echo "  loops.txt is current"
-never=$(grep -c -v -e '^#' -e 'long$' "$here/loops.txt")
-long=$(grep -c 'long$' "$here/loops.txt")
+never=$(grep -c -v -e '^#' -e 'long$' "$here/loops.txt" || true)
+long=$(grep -c 'long$' "$here/loops.txt" || true)
 for s in "the $never that never end" "^- $never animations are endless loops" "and $long that can run very long" "every run. $long of them go on"; do
   grep -q -e "$s" "$here/README.md" || { echo "  FAIL README.md does not say: $s"; exit 1; }
 done
@@ -300,8 +301,13 @@ def click(button, x, y):
 
 
 def steps(p, each=None):
-    """Advance the fake clock in half seconds until the client p is over or 100 seconds have passed."""
-    for _ in range(200):
+    """Advance the fake clock in half seconds until the client p is over.
+
+    Gives up after 100 fake seconds, but not before 20 real ones: the client may start slowly.
+    """
+    t0, n = time.monotonic(), 0
+    while n < 200 or time.monotonic() - t0 < 20:
+        n += 1
         try:
             return p.wait(timeout=0.02)
         except subprocess.TimeoutExpired:
@@ -318,7 +324,7 @@ def talk(i, balloon):
     p = subprocess.Popen([cli, "say", text, "--wait"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     rc = steps(p, lambda: seen.append(" ".join(snapshot()["agent_balloon_lines"] or [])))
     if rc != 0:
-        faults.append(f"say: exit {rc}")
+        faults.append("say: not over after 100 fake seconds" if rc is None else f"say: exit {rc}")
     elif balloon and text not in seen:
         faults.append("say: the sentence was never whole in a word balloon")
     elif not balloon and any(seen):

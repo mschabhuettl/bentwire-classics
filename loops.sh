@@ -6,12 +6,13 @@
 #   ./loops.sh --check  fail if loops.txt is not what the .bwc files give
 #
 # An animation that never ends and is not in loops.txt as such may be one that a
-# conversion has broken, so it is only written with ./loops.sh --accept-new-endless.
+# conversion has broken, so it is only written with ./loops.sh --accept-new-endless
+# (without a loops.txt there is nothing to compare with, and everything is written).
 #
 # Needs python3 (3.11 or later).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-case "${1:-}" in "" | --check | --accept-new-endless) ;; *) echo "usage: $0 [--check | --accept-new-endless]" >&2; exit 2 ;; esac
+case "$#:${1:-}" in 0: | 1:--check | 1:--accept-new-endless) ;; *) echo "usage: $0 [--check | --accept-new-endless]" >&2; exit 2 ;; esac
 python3 -I - "$here" "${1:-}" <<'PY'
 import random, sys, tomllib, zipfile
 from pathlib import Path
