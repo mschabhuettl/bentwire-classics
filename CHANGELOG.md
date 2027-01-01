@@ -6,6 +6,12 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README: which comparison was made with which pack; the text poses are left out of the
+  comparison with Wine; pack 2027.01.5 installed with the `.deb`, the `.rpm` and the
+  Flatpak of bentwire 0.20.0.
+
 ## [2027.01.5] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.20.0. 61 characters. One

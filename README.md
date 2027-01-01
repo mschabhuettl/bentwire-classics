@@ -286,7 +286,11 @@ repository.
 ## Fidelity
 
 What the pack holds was compared with the original files, read a second time by parsers
-that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
+that share no code with the converter. These comparisons were made with pack 2026.12.1
+and, where a second reader is named, with pack 2027.01.4, which has the same `.bwc`
+files. Since then only the two picture sheets of `scribble-97` changed (2027.01.5), which
+none of these comparisons reads; they were not repeated. The points on conversion and
+playing name the bentwire version they were last run with:
 
 - **Animations.** Every character has as many animations as its original, 2573 in all.
   The 25 Agent characters carry the same animation names with the same number of frames
@@ -383,7 +387,10 @@ actor; frames share poses.
   Courier New. Neither font is shipped: bentwire's converter draws Albertus Medium with
   its Tahoma (Wine's replacement font) and, from bentwire 0.20.0 on, Courier New with
   Liberation Mono, which has the same letter widths (four pictures of Scribble changed
-  with that). Wine draws both in its own substitute, so these poses cannot be compared.
+  with that). Wine draws both in its own substitute, so these poses cannot be compared
+  and are left out of the numbers here; the comparison, made before that change, was
+  not repeated. The four changed pictures were looked at next to the ones before: only
+  the letters on Scribble's card differ.
 - Both renderings place the parts of a pose by the same rule (edges truncated to whole
   pixels), so this comparison does not test that rule. It is an open point in bentwire's
   format notes, and it is not small: when Wine draws the poses with the edges rounded to
