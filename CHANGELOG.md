@@ -6,6 +6,12 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2027.01.1] - 2027-01-01
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.18.0 and 0.18.1. 61 characters,
+every `.bwc`, the balloon theme and every picture unchanged; this release changes the
+documentation and the checks.
+
 ### Added
 
 - `check.sh` step 5: every character shows, plays each animation of its manifest (and
@@ -17,6 +23,12 @@ All notable changes to the classics pack are documented here. The format follows
 - README, Fidelity: how much the untested placement rule of the vector actors matters.
 - README, Fidelity: how far the colours borrowed for the two Greetings Workshop actors
   are supported, and three leftover pictures in Rocky of Office 97.
+
+### Changed
+
+- CI checks the pack with the released bentwire 0.18.1.
+- README: bentwire 0.18.1 names the missing `curl` on install, and its `.deb` and `.rpm`
+  recommend it.
 
 ## [2027.01.0] - 2027-01-01
 
@@ -195,7 +207,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.0...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.1...HEAD
+[2027.01.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.0...2027.01.1
 [2027.01.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.2...2027.01.0
 [2026.12.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.1...2026.12.2
 [2026.12.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.0...2026.12.1

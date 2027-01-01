@@ -196,10 +196,11 @@ This needs bentwire 0.1.2 or later. It downloads the latest release, checks its 
 at once; `bentwire characters` lists the ids and `bentwire select clippit` switches. Run
 the command again to update. To remove the pack, delete that folder.
 
-The command runs `curl` and `tar`. Where `curl` is missing (a plain Debian or Ubuntu
-install does not have it), it stops with "downloading ... failed": install `curl` and run
-it again. Checked with the `.deb` of bentwire 0.18.0 on Ubuntu 24.04, its `.rpm` on
-Fedora and its Flatpak, where the pack goes to
+The command runs `curl` and `tar`. Where `curl` is missing it stops with "cannot run
+"curl"" (before bentwire 0.18.1 with "downloading ... failed"): install `curl` and run it
+again. The `.deb` and `.rpm` of bentwire 0.18.1 recommend `curl`, so a plain install
+brings it along. Checked with the `.deb` of bentwire 0.18.1 on Ubuntu 24.04, and with
+the `.rpm` of 0.18.0 on Fedora and its Flatpak, where the pack goes to
 `~/.var/app/org.bentwire.Agent/data/bentwire/characters/classics`.
 
 A git checkout in the same place works as well and is left alone by the command:
@@ -210,7 +211,7 @@ git clone https://github.com/mschabhuettl/bentwire-classics ~/.local/share/bentw
 
 ## Troubleshooting
 
-- **`downloading ... failed` on install.** The command needs `curl` and a connection to
+- **`cannot run "curl"` or `downloading ... failed` on install.** The command needs `curl` and a connection to
   github.com; see [Install](#install).
 - **A character is missing after the install.** `bentwire characters` lists what the
   daemon found; the pack adds 61 ids. `bentwire doctor` reports on the character
@@ -263,7 +264,8 @@ originals: the structure, the sounds, the links and every character in a headles
 `bentwired`, where each one shows, plays every animation and says a sentence on the
 daemon's fake clock (about six minutes). An animation still running after about 60 seconds
 of that clock is stopped, so the step finds requests that fail and warnings in the log, not
-an animation that has become endless. CI runs it with the released bentwire 0.18.0, and every week with the newest
+an animation that has become endless. CI runs it with the released bentwire 0.18.1, and
+every week with the newest
 bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
 
