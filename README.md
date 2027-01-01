@@ -361,9 +361,14 @@ original files:
   picture; they carry 0.1 % of its pixels and keep a guessed colour.
 - `rocky-earlygreetings-act` is drawn larger (166x125), so no picture of it can be matched
   with a picture of known colours. Its colours rest on the assumption that both Greetings
-  Workshop files use one palette. One large picture that both files hold with 99 % equal
-  indices supports that; nothing else was found. 13 of its 222 indices (0.8 % of its
-  pixels) occur in no matched picture at all.
+  Workshop files use one palette. Two things support that. Both files hold one large
+  picture with 99 % equal indices. And scaled down to 124x93, 1016 of its 1032 pictures
+  have a picture of `rocky-greetings-act` whose outline overlaps theirs by 90 % or more;
+  with the shared palette the two differ there by 18 of 255 per colour channel on average,
+  less than a picture of `rocky-greetings-act` differs from itself moved by one pixel (40),
+  and with the indices shuffled it would be 102. That is not a comparison with known
+  colours: it only ties the early file to the later one. 13 of its 222 indices (0.8 % of
+  its pixels) occur in no matched picture at all.
 
 ## Screenshots and GIFs
 

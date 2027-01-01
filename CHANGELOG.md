@@ -6,15 +6,23 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2027.01.2] - 2027-01-01
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.18.1. 61 characters, every
+`.bwc`, the balloon theme and every picture unchanged; this release changes the
+documentation and the checks.
+
 ### Added
 
 - `loops.txt` (in the repository, not in the release archive) and its use in step 5 of
-  `check.sh`: the 381 animations that never end must not end before they are stopped, 28 that can run very long
-  by chance are stopped without a verdict, and every other animation has to end within
-  1800 seconds of the fake clock. Until now an animation that had become endless passed.
+  `check.sh`: the 381 animations that never end must not end before they are stopped,
+  28 that can run very long by chance are stopped without a verdict, and every other
+  animation has to end within 1800 seconds of the fake clock. Until now an animation that had become endless passed.
 - README: which animations can run very long, and that the three leftover pictures of
-  Rocky of Office 97 are never drawn.
+  Rocky of Office 97 sit in frames of duration 0, which bentwire does not draw.
 - README: how many poses of the bitmap actors the untested placement rule affects.
+- README: a second support for the colours of `rocky-earlygreetings-act`, from its
+  pictures scaled down against those of `rocky-greetings-act`.
 
 ### Changed
 
@@ -221,7 +229,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.1...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.2...HEAD
+[2027.01.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.1...2027.01.2
 [2027.01.1]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.0...2027.01.1
 [2027.01.0]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.2...2027.01.0
 [2026.12.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2026.12.1...2026.12.2
