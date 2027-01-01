@@ -14,6 +14,7 @@ All notable changes to the classics pack are documented here. The format follows
   1800 seconds of the fake clock. Until now an animation that had become endless passed.
 - README: which animations can run very long, and that the three leftover pictures of
   Rocky of Office 97 are never drawn.
+- README: how many poses of the bitmap actors the untested placement rule affects.
 
 ### Changed
 

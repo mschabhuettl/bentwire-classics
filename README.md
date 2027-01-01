@@ -346,6 +346,8 @@ actor; frames share poses.
   format notes, and it is not small: when Wine draws the poses with the edges rounded to
   the nearest pixel instead, 16558 of the 20688 poses come out differently at 1x, in 5.4 %
   of the drawn pixels (at 2x 15097 poses and 2.5 %). Which rule the original program used is not known.
+  For the ten bitmap actors the rule hardly matters: rounding would move 304 of the 35640
+  edges, in 136 of 8675 poses (45 in each of the three Rocky files and one of Earl).
 
 The two Greetings Workshop actors are the weakest point: no source carries their palette,
 so their colours are taken from `rocky-97`, by bentwire's rule for pictures with the same
