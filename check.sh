@@ -345,11 +345,12 @@ def talk(i, balloon):
             faults.append("menu: still open after Escape")
     p = subprocess.Popen([cli, "ask", "Coffee or tea?", "--button", "Coffee", "--button", "Tea"],
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-    found = []
+    found, theme = [], []
 
     def buttons():
         q = snapshot()["office_balloon"]
         found[:] = q["buttons"] if q else []
+        theme[:] = [(q.get("theme") or {}).get("id")] if q else []
         return len(found) == 2
 
     steps(p, buttons)
@@ -357,6 +358,9 @@ def talk(i, balloon):
         p.kill()
         faults.append("ask: no balloon with the two buttons")
     else:
+        # Test1.Snapshot names the theme since bentwire 0.20.0.
+        if theme != ["office"]:
+            faults.append(f"ask: the balloon is drawn with theme {theme[0]!r}, not with the one of the pack")
         r = found[1]["rect"]
         click(1, r["x"] + r["w"] // 2, r["y"] + r["h"] // 2)
         rc, out = steps(p), p.stdout.read().strip()
