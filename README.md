@@ -151,6 +151,11 @@ are kept in this repository, apart from bentwire's code, so that the code reposi
 contains this material. bentwire's `docs/sources.md` lists the product, version, size and
 SHA-256 of every source file.
 
+The text in 29 poses is drawn by bentwire's converter with two free fonts that come with
+bentwire: Wine's Tahoma replacement (LGPL-2.1 or later) and Liberation Mono (SIL OFL 1.1).
+The pack holds only pictures of that text and no font file. The OFL says that its terms
+do not apply to documents made with the font, so the pack needs no notice file for it.
+
 Built with AI assistance. Contains no AI.
 
 ## Characters
@@ -373,8 +378,10 @@ actor; frames share poses.
 - Which of the two is closer to Windows is not known; nothing here ran the original
   program.
 - 29 poses of Clippit (Office 97) and Scribble contain text in Albertus Medium or
-  Courier New. Neither font is shipped: the pack draws the text in Tahoma, Wine in its own
-  substitute, so these poses cannot be compared.
+  Courier New. Neither font is shipped: bentwire's converter draws Albertus Medium with
+  its Tahoma (Wine's replacement font) and, from bentwire 0.20.0 on, Courier New with
+  Liberation Mono, which has the same letter widths (four pictures of Scribble changed
+  with that). Wine draws both in its own substitute, so these poses cannot be compared.
 - Both renderings place the parts of a pose by the same rule (edges truncated to whole
   pixels), so this comparison does not test that rule. It is an open point in bentwire's
   format notes, and it is not small: when Wine draws the poses with the edges rounded to
