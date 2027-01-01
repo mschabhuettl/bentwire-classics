@@ -236,6 +236,12 @@ fi
 echo "5. play"
 "$here/loops.sh" --check
 echo "  loops.txt is current"
+never=$(grep -c -v -e '^#' -e 'long$' "$here/loops.txt")
+long=$(grep -c 'long$' "$here/loops.txt")
+for s in "the $never that never end" "^- $never animations are endless loops" "and $long that can run very long" "every run. $long of them go on"; do
+  grep -q -e "$s" "$here/README.md" || { echo "  FAIL README.md does not say: $s"; exit 1; }
+done
+echo "  README.md gives its counts: $never and $long"
 cat > "$tmp/play.sh" <<'SH'
 set -euo pipefail
 "$BIN/bentwired" --headless --seed 1 --characters "$ROOT" > "$LOG" 2>&1 &

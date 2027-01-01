@@ -5,10 +5,13 @@
 #   ./loops.sh          write loops.txt
 #   ./loops.sh --check  fail if loops.txt is not what the .bwc files give
 #
+# An animation that never ends and is not in loops.txt as such may be one that a
+# conversion has broken, so it is only written with ./loops.sh --accept-new-endless.
+#
 # Needs python3 (3.11 or later).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-case "${1:-}" in "" | --check) ;; *) echo "usage: $0 [--check]" >&2; exit 2 ;; esac
+case "${1:-}" in "" | --check | --accept-new-endless) ;; *) echo "usage: $0 [--check | --accept-new-endless]" >&2; exit 2 ;; esac
 python3 -I - "$here" "${1:-}" <<'PY'
 import random, sys, tomllib, zipfile
 from pathlib import Path
@@ -100,8 +103,15 @@ for bwc in sorted(here.glob("*.bwc")):
                 long.append(f"{bwc.stem}\t{a['name']}\tlong\n")
 text = HEADER + "".join(never + long)
 path = here / "loops.txt"
-if not check:
+old = path.read_text() if path.exists() else None
+if check:
+    if old != text:
+        sys.exit("error: loops.txt is not current; run ./loops.sh")
+else:
+    new = [] if old is None else [n for n in never if n not in old.splitlines(keepends=True)]
+    if new and sys.argv[2] != "--accept-new-endless":
+        sys.stdout.write("".join(new))
+        sys.exit(f"error: {len(new)} animations never end and are not in loops.txt as such; if that "
+                 "is what the originals say, run ./loops.sh --accept-new-endless")
     path.write_text(text)
-elif not path.exists() or path.read_text() != text:
-    sys.exit("error: loops.txt is not current; run ./loops.sh")
 PY
