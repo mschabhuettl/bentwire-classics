@@ -310,7 +310,7 @@ Some things look like faults and are what the originals say:
 - Rocky of Office 97 holds three pictures that belong to the early Greetings Workshop file
   (the indices are equal) and come out green and orange in the Office palette. They sit
   near the end of `Hide.1` with a duration of 0, and bentwire does not draw a frame of
-  duration 0, so they are never seen.
+  duration 0.
 - Seven Office 2000 and Agent characters hold one sound that is pure silence.
 
 bentwire's own converter tests compare more, for every source: frames, durations,
