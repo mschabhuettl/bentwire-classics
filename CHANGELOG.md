@@ -6,6 +6,13 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `loops.sh` (in the repository, not in the release archive) writes `loops.txt` from the
+  frames of the `.bwc` files, and `check.sh` fails if the two do not agree.
+- README: the four animations that end within seconds or never are like that in the
+  original files.
+
 ## [2027.01.2] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.18.1. 61 characters, every

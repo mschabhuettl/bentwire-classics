@@ -262,7 +262,8 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
 `bentwired`, where each one shows, plays every animation and says a sentence on the
-daemon's fake clock (about six minutes). `loops.txt` lists the animations that are stopped
+daemon's fake clock (about nine minutes in all). `loops.txt`, which `loops.sh` writes from
+the frames of the `.bwc` files and the check compares with them, lists the animations that are stopped
 after about 60 seconds of that clock: the 381 that never end, which fail the check if
 they end before that, and 28 that can run very long or for ever by chance, about which the check
 says nothing. Every other animation has to end within 1800 seconds, so one that has
@@ -303,9 +304,13 @@ Some things look like faults and are what the originals say:
   behind them wait, and the stop drops them too.
 - Animations with random branches can take a different time on every run. 28 of them go on
   for ten minutes or more in more than one play of a thousand (`loops.txt` marks them
-  `long`; counted by playing the branch probabilities 200000 times each). Four of these
+  `long`; `loops.sh` counts them by playing the branch probabilities 10000 times each). Four of these
   can end within seconds or never, depending on one branch: `Idle(9)` of Rocky,
   `Processing.2` of Rocky of Office 97, `Thinking` of Scribble and `Anim5` of Shelly.
+  The original files say so: one random branch leads into a section whose last frame
+  always jumps back, and such a section is left only when the animation is asked to end
+  (read again from the scripts of the three `.ACT` files; Rocky's `.ACS` has the same
+  frames as his `.ACT`).
 - Earl (Agent 2.0) has no word balloon: his file turns it off.
 - Rocky of Office 97 holds three pictures that belong to the early Greetings Workshop file
   (the indices are equal) and come out green and orange in the Office palette. They sit
