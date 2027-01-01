@@ -253,7 +253,8 @@ the Office palette for bitmap actors from `MSO97.DLL` (Office 97; the two Greeti
 Workshop actors, whose own palette is in no source file, take their colours from `rocky-97`,
 which shows the same pictures), rasterises vector actors with bentwire's WMF rasteriser
 (1x and 2x, aliased), extracts the balloon theme from `OBALLOON.DLL` 10.0.2607 (Office XP),
-and writes `CONTENTS.md`. Run `./characters.sh` afterwards for `CHARACTERS.md`. The output is
+and writes `CONTENTS.md`. Run `./characters.sh` afterwards for `CHARACTERS.md` and, in a git checkout,
+`./loops.sh` for `loops.txt`. The output is
 byte-identical on every run. Each `.bwc` names its
 source file and its SHA-256 prefix in `[source]`. `pack.toml` is not generated: besides the
 pack metadata it holds the display labels where the files cannot tell (product qualifiers
@@ -267,7 +268,8 @@ the frames of the `.bwc` files and the check compares with them, lists the anima
 after about 60 seconds of that clock: the 381 that never end, which fail the check if
 they end before that, and 28 that can run very long or for ever by chance, about which the check
 says nothing. Every other animation has to end within 1800 seconds, so one that has
-become endless fails the check. A group of an Office 97 actor picks one of its animations
+become endless fails the check (first as a `loops.txt` that is not current: look at its diff
+before committing a new one). A group of an Office 97 actor picks one of its animations
 at random and is stopped after about 60 seconds like a listed one. CI runs it with the
 released bentwire 0.18.1, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
@@ -307,10 +309,10 @@ Some things look like faults and are what the originals say:
   `long`; `loops.sh` counts them by playing the branch probabilities 10000 times each). Four of these
   can end within seconds or never, depending on one branch: `Idle(9)` of Rocky,
   `Processing.2` of Rocky of Office 97, `Thinking` of Scribble and `Anim5` of Shelly.
-  The original files say so: one random branch leads into a section whose last frame
-  always jumps back, and such a section is left only when the animation is asked to end
-  (read again from the scripts of the three `.ACT` files; Rocky's `.ACS` has the same
-  frames as his `.ACT`).
+  The original files say so: whether one random branch is taken decides if play enters a
+  section whose last frame always jumps back, and such a section is left only when the
+  animation is asked to end (read again from the scripts of the three `.ACT` files;
+  Rocky's `.ACS` has the same number of frames and the same random branches as his `.ACT`).
 - Earl (Agent 2.0) has no word balloon: his file turns it off.
 - Rocky of Office 97 holds three pictures that belong to the early Greetings Workshop file
   (the indices are equal) and come out green and orange in the Office palette. They sit
