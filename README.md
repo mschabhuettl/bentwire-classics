@@ -292,6 +292,11 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   same frames: 1614 pictures on 240 frames. Eleven of them have none because their
   originals have none (the Office 2000 assistants, Courtney, Rover, Sharky) or only empty
   ones (Checkmate). With `bentwire speech on` the mouth moves while the character speaks.
+  Read again with the second reader named below: every one of the 240 frames has the
+  same number of mouths of the same types; for the 15 Agent 2.0 files (978 mouths) also
+  the same picture and the same mouth point, which the pack stores moved by the offset of
+  the picture where there is one (14 mouths of Genie). For the ten Agent 1.5 files the
+  pictures and points were not compared this way.
 - **No sound.** Checkmate, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
@@ -334,13 +339,13 @@ this pack and compared with what a second reader of the format (a Python prototy
 bentwire's converter) takes from the originals: all 39559 frame durations and all 7212
 branches, with target and probability or condition, are equal, and all 3164 sound
 commands sit on the same frames with the same sound and argument (two sounds of Will of
-Office 97 are duplicates and share one file). The same for 21 of the 25 Agent characters:
-858 animations, 16242 frame durations, 1272 branches and the exit of every frame are
+Office 97 are duplicates and share one file). Their 1112 numbered states have the
+numbers, the members and the order of members of the originals, and the rest pose, the
+24 transitions and the 2609 string groups are equal. The same for the 25 Agent characters:
+1193 animations, 20662 frame durations, 1633 branches and the exit of every frame are
 equal, and so are the frames that carry a sound, except that Dot's unplayable sound is
-gone from 23 frames; for the twelve Agent 2.0 files among them also the return animations
-and which sound it is (two of Merlin's are duplicates). Not covered are Genie, Peedy and Robby, of
-which the second reader has only the `.acf` editions (their 41 animations there are
-equal), and Ozzar, of which it read another copy (104 of 106 animations, equal).
+gone from 23 frames; for the 15 Agent 2.0 files among them also the return animations
+and which sound it is (duplicates of Merlin, Peedy and Robby share one file).
 
 The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
 among them) are drawings that bentwire's own rasteriser turns into pixels. They were

@@ -6,6 +6,11 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README: the comparison with a second reader of the format now covers all 25 Agent
+  characters, their mouths, and the states, transitions and strings of the `.ACT` actors.
+
 ## [2027.01.4] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.18.1. 61 characters, every
