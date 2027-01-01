@@ -295,8 +295,11 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   Read again with the second reader named below: every one of the 240 frames has the
   same number of mouths of the same types; for the 15 Agent 2.0 files (978 mouths) also
   the same picture and the same mouth point, which the pack stores moved by the offset of
-  the picture where there is one (14 mouths of Genie). For the ten Agent 1.5 files the
-  pictures and points were not compared this way.
+  the picture where there is one (14 mouths of Genie; their pictures agree: the point
+  lies on the centre of the mouth picture, as it does for his 203 other mouths, only when
+  it moves with the picture). For the ten Agent 1.5 files (636 mouths) every mouth is
+  placed where the second reader places it and lies inside its rectangle; their files
+  hold no mouth point, and the pictures were not compared pixel for pixel.
 - **No sound.** Checkmate, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
@@ -341,7 +344,10 @@ branches, with target and probability or condition, are equal, and all 3164 soun
 commands sit on the same frames with the same sound and argument (two sounds of Will of
 Office 97 are duplicates and share one file). Their 1112 numbered states have the
 numbers, the members and the order of members of the originals, and the rest pose, the
-24 transitions and the 2609 string groups are equal. The same for the 25 Agent characters:
+24 transitions and the 2609 string groups are equal. The 15 Office 97 actors also have 101
+states without a number (`Showing`, `Hiding`, `Hearing` and the four `Gesturing` names):
+these are not in the originals; bentwire's converter adds them as the Agent names of
+states that exist, each with the members of one numbered state. The same for the 25 Agent characters:
 1193 animations, 20662 frame durations, 1633 branches and the exit of every frame are
 equal, and so are the frames that carry a sound, except that Dot's unplayable sound is
 gone from 23 frames; for the 15 Agent 2.0 files among them also the return animations
