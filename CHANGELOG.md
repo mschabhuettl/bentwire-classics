@@ -12,6 +12,8 @@ All notable changes to the classics pack are documented here. The format follows
   each group of an Office 97 actor) and says a sentence in the headless daemon on its
   fake clock. A request that fails, a warning in the log, or a listing that differs from
   the manifest fails the check. CI runs it; it needs `busctl`.
+- README: the full run of all animations and the gallery pictures repeated with bentwire
+  0.18.0; no picture changed.
 
 ## [2027.01.0] - 2027-01-01
 

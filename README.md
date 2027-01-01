@@ -48,7 +48,8 @@ files.
 Every character in its rest pose, at 1x (shown scaled to one height). Each cell gives the
 name, the id, the family of the character format (`agent` or `office97`) and the source
 product. The images and this table are made from the `.bwc` files by
-bentwire's `scripts/gallery.sh` and are reproducible byte for byte.
+bentwire's `scripts/gallery.sh` and are reproducible byte for byte, last checked with
+bentwire 0.18.0.
 
 <!-- gallery:start -->
 <table>
@@ -286,9 +287,10 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
 - **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
   `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.
-- **Playing.** In bentwire 0.17.0 all 61 characters load, ask with buttons and open
+- **Playing.** In bentwire 0.18.0 all 61 characters load, ask with buttons and open
   their menu, and 60 speak in a word balloon (Earl's file turns his off). All 2573
-  animations start; 2163 ran to their end within the time allowed.
+  animations start; 2151 ran to their end within the time allowed (2163 in 0.17.0; the
+  count moves with the random branches).
 
 Some things look like faults and are what the originals say:
 
