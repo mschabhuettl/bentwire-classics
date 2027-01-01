@@ -49,7 +49,7 @@ Every character in its rest pose, at 1x (shown scaled to one height). Each cell 
 name, the id, the family of the character format (`agent` or `office97`) and the source
 product. The images and this table are made from the `.bwc` files by
 bentwire's `scripts/gallery.sh` and are reproducible byte for byte, last checked with
-bentwire 0.18.0.
+bentwire 0.20.0.
 
 <!-- gallery:start -->
 <table>
@@ -204,7 +204,7 @@ the command again to update. To remove the pack, delete that folder.
 The command runs `curl` and `tar`. Where `curl` is missing it stops with "cannot run
 "curl"" (before bentwire 0.18.1 with "downloading ... failed"): install `curl` and run it
 again. The `.deb` and `.rpm` of bentwire 0.18.1 recommend `curl`; with the `.deb` a plain
-`apt install` brings it along. Checked with bentwire 0.18.1: its `.deb` on Ubuntu 24.04, its
+`apt install` brings it along. Checked with bentwire 0.20.0: its `.deb` on Ubuntu 24.04, its
 `.rpm` on Fedora and its Flatpak, where the pack goes to
 `~/.var/app/org.bentwire.Agent/data/bentwire/characters/classics`.
 
@@ -269,7 +269,8 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 originals: the structure, the sounds, the links and every character in a headless
 `bentwired`, where each one shows, plays every animation, says a sentence (in a word
 balloon, unless its file turns that off), opens its menu on a right click and takes the
-answer to a question with two buttons, all on the daemon's fake clock (about nine minutes in all). `loops.txt`, which `loops.sh` writes from
+answer to a question with two buttons, whose balloon must be drawn with the theme of the
+pack (for that the check needs bentwire 0.20.0 or later), all on the daemon's fake clock (about nine minutes in all). `loops.txt`, which `loops.sh` writes from
 the frames of the `.bwc` files and the check compares with them, lists the animations that are stopped
 after about 60 seconds of that clock: the 381 that never end, which fail the check if
 they end before that, and 28 that can run very long or for ever by chance, about which the check
@@ -278,7 +279,7 @@ become endless fails the check: first as a `loops.txt` that is not current, and 
 adds a never-ending animation to an existing list only when it is told to accept it. The
 check also compares the two counts in this README with the list. A group of an Office 97 actor picks one of its animations
 at random and is stopped after about 60 seconds like a listed one. CI runs it with the
-released bentwire 0.18.1, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
+released bentwire 0.20.0, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
 
 ## Fidelity
@@ -307,11 +308,11 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   hold no mouth point, and the pictures were not compared pixel for pixel.
 - **No sound.** Checkmate, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
-- **Conversion.** `regenerate.sh` with the converter of bentwire 0.17.0 gives every
+- **Conversion.** `regenerate.sh` with the converter of bentwire 0.20.0 gives every
   `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.
-- **Playing.** In bentwire 0.18.0 all 61 characters load, ask with buttons and open
+- **Playing.** In bentwire 0.20.0 all 61 characters load, ask with buttons and open
   their menu, and 60 speak in a word balloon (Earl's file turns his off). All 2573
-  animations start; 2151 ran to their end within the time allowed (2163 in 0.17.0; every
+  animations start; 2155 ran to their end within the time allowed (2151 in 0.18.0, 2163 in 0.17.0; every
   animation that ended in only one of the two runs has branches).
 
 Some things look like faults and are what the originals say:
@@ -456,11 +457,13 @@ byte-identical, the others with the same frames, except that a single frame time
 differ by 50 ms or one run has an extra short frame. The script sets `balloon_font = "Tahoma"`, so the word balloons show
 Tahoma; without that setting they use fontconfig's fallback, see bentwire's README.
 
-Last compared with the released bentwire 0.18.0: the seven PNGs and five of the GIFs came
-out byte-identical. The other two have the same frames: `drag.gif` with one frame time
-50 ms longer, `tour.gif` with one extra short frame. No picture was replaced. One of
-three runs caught the panel before it had settled in `idle.png`; when a PNG differs,
-record again before trusting the difference. A GIF that is not byte-identical is compared
+Last compared with the released bentwire 0.20.0, in two runs: the seven PNGs and six of
+the GIFs came out byte-identical (`menu.gif` in one run with one frame time 50 ms
+longer). `tour.gif` did not: both runs caught the short frames between two characters
+differently (one run has a frame fewer), and some frame times differ. No picture was replaced. With bentwire
+0.18.0 one of three runs caught the panel before it had settled in `idle.png`; its script
+waits for that since 0.19.0. When a PNG differs, record again before trusting the
+difference. A GIF that is not byte-identical is compared
 frame by frame, pixels and frame times.
 
 The images show KDE artwork: the wallpaper "Sub-Arctic" by Krystian Zajdel,

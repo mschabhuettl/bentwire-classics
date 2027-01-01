@@ -6,10 +6,28 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+## [2027.01.5] - 2027-01-01
+
+Requires bentwire 0.1.0 or later; checked with bentwire 0.20.0. 61 characters. One
+character changed, `scribble-97`; the other 60 `.bwc`, the balloon theme and every
+picture are unchanged.
+
 ### Changed
 
+- `scribble-97` converted again with bentwire 0.20.0: its converter draws text in Courier
+  New with Liberation Mono (SIL OFL 1.1) instead of Tahoma, which changes four pictures
+  of Scribble, at both sizes. The pack holds pictures of the text and no font file; the
+  README names the fonts and their licences.
+- CI checks the pack with the released bentwire 0.20.0.
+- `check.sh`, step 5: the balloon of a question must be drawn with the theme of the pack,
+  which bentwire 0.20.0 names in its test interface; the check needs that version.
+- README: conversion, gallery, pictures, the run of all animations and the install with
+  the `.deb`, the `.rpm` and the Flatpak repeated with bentwire 0.20.0; no picture
+  replaced.
 - README: the comparison with a second reader of the format now covers all 25 Agent
-  characters, their mouths, and the states, transitions and strings of the `.ACT` actors.
+  characters, their mouths, and the states, transitions and strings of the `.ACT` actors;
+  the 101 states without a number of the Office 97 actors are aliases added by bentwire's
+  converter.
 
 ## [2027.01.4] - 2027-01-01
 
@@ -268,7 +286,8 @@ First release. Requires bentwire 0.1.0 or later.
   files; `CONTENTS.md` with the source of every character and every excluded source.
 - Screenshots of bentwire with these characters.
 
-[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.4...HEAD
+[Unreleased]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.5...HEAD
+[2027.01.5]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.4...2027.01.5
 [2027.01.4]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.3...2027.01.4
 [2027.01.3]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.2...2027.01.3
 [2027.01.2]: https://github.com/mschabhuettl/bentwire-classics/compare/2027.01.1...2027.01.2
