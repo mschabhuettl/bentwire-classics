@@ -198,8 +198,8 @@ the command again to update. To remove the pack, delete that folder.
 
 The command runs `curl` and `tar`. Where `curl` is missing it stops with "cannot run
 "curl"" (before bentwire 0.18.1 with "downloading ... failed"): install `curl` and run it
-again. The `.deb` and `.rpm` of bentwire 0.18.1 recommend `curl`, so a plain install
-brings it along. Checked with the `.deb` of bentwire 0.18.1 on Ubuntu 24.04, and with
+again. The `.deb` and `.rpm` of bentwire 0.18.1 recommend `curl`; with the `.deb` a plain
+`apt install` brings it along. Checked with the `.deb` of bentwire 0.18.1 on Ubuntu 24.04, and with
 the `.rpm` of 0.18.0 on Fedora and its Flatpak, where the pack goes to
 `~/.var/app/org.bentwire.Agent/data/bentwire/characters/classics`.
 
@@ -291,8 +291,8 @@ that share no code with the converter (pack 2026.12.1, bentwire 0.17.0):
   `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.
 - **Playing.** In bentwire 0.18.0 all 61 characters load, ask with buttons and open
   their menu, and 60 speak in a word balloon (Earl's file turns his off). All 2573
-  animations start; 2151 ran to their end within the time allowed (2163 in 0.17.0; the
-  count moves with the random branches).
+  animations start; 2151 ran to their end within the time allowed (2163 in 0.17.0; every
+  animation that ended in only one of the two runs has branches).
 
 Some things look like faults and are what the originals say:
 
@@ -337,18 +337,19 @@ actor; frames share poses.
   substitute, so these poses cannot be compared.
 - Both renderings place the parts of a pose by the same rule (edges truncated to whole
   pixels), so this comparison does not test that rule. It is an open point in bentwire's
-  format notes, and it is not small: with edges rounded to the nearest pixel instead,
-  16558 of the 20688 poses come out differently, in 5.4 % of the drawn pixels at 1x and
-  2.5 % at 2x. Which rule the original program used is not known.
+  format notes, and it is not small: when Wine draws the poses with the edges rounded to
+  the nearest pixel instead, 16558 of the 20688 poses come out differently at 1x, in 5.4 %
+  of the drawn pixels (at 2x 15097 poses and 2.5 %). Which rule the original program used is not known.
 
 The two Greetings Workshop actors are the weakest point: no source carries their palette,
 so their colours are taken from `rocky-97`, by bentwire's rule for pictures with the same
 outline, and bentwire's tests compare their pictures only by an average colour distance,
-not pixel for pixel. Counted again from the original files:
+not pixel for pixel. Counted again, on the pictures of the pack and the indices of the
+original files:
 
-- `rocky-greetings-act`: 699 of its 931 different outlines also occur in the Office 97
-  file. On those pictures 82 % of the pixels get exactly the Office colour, and the mean
-  distance per colour channel is 2.6 of 255. Six of its 230 colour indices occur in no such
+- `rocky-greetings-act`: 674 of its 931 different outlines also occur in `rocky-97`. On
+  those pictures 82 % of the pixels have exactly the colour `rocky-97` shows there, and
+  the mean distance per colour channel is 2.6 of 255. Six of its 230 colour indices occur in no such
   picture; they carry 0.1 % of its pixels and keep a guessed colour.
 - `rocky-earlygreetings-act` is drawn larger (166x125), so no picture of it can be matched
   with a picture of known colours. Its colours rest on the assumption that both Greetings
