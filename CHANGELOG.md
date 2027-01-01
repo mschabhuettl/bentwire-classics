@@ -12,6 +12,9 @@ All notable changes to the classics pack are documented here. The format follows
   frames of the `.bwc` files, and `check.sh` fails if the two do not agree.
 - README: the four animations that end within seconds or never are like that in the
   original files.
+- README: bentwire never shows the three leftover pictures of Rocky of Office 97.
+- README: frame durations and branches of the 36 `.ACT` actors compared with a second
+  reader of the format.
 
 ## [2027.01.2] - 2027-01-01
 

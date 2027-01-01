@@ -315,14 +315,19 @@ Some things look like faults and are what the originals say:
 - Rocky of Office 97 holds three pictures that belong to the early Greetings Workshop file
   (the indices are equal) and come out green and orange in the Office palette. They sit
   near the end of `Hide.1` with a duration of 0, and bentwire does not draw a frame of
-  duration 0.
+  duration 0: its pose only helps to choose a transition (read in the source of bentwire
+  0.18.0). No other frame uses these three pictures, so bentwire never shows them.
 - Seven Office 2000 and Agent characters hold one sound that is pure silence.
 
 bentwire's own converter tests compare more, for every source: frames, durations,
 branches with their probabilities, exits, states, the sound of each frame and the mouths.
 They compare the composed pictures pixel for pixel for the Agent characters and the eight
 bitmap actors of Office 97 and My Personal Tutor, whose 256 palette entries in the pack
-are those of the Office palette.
+are those of the Office palette. For the 36 actors of Office 97, Microsoft Bob and
+the other `.ACT` files, the durations and branches were read once more from the files of
+this pack and compared with what a second reader of the format (a Python prototype, not
+bentwire's converter) takes from the originals: all 39559 frame durations and all 7212
+branches, with target and probability or condition, are equal.
 
 The pictures of the 26 vector actors (Microsoft Bob and Office 97, Clippit of Office 97
 among them) are drawings that bentwire's own rasteriser turns into pixels. They were
