@@ -1,14 +1,14 @@
 # Animations that check.sh stops after about 60 seconds of the fake clock instead of
-# waiting for their end. One per line: character id, a tab, animation name.
+# waiting for their end. One per line: character id, a tab, animation name. Written by
+# loops.sh from the frames of the .bwc files.
 #
 # Without a third field: no path through the frames reaches the end, so the animation
-# repeats until it is stopped (a bentwire run of the whole pack agrees: each was still
-# running after 1800 seconds). Such an animation must not end by itself in the check.
+# repeats until it is stopped. Such an animation must not end by itself in the check.
 #
 # With "long": the end is reachable, but the random branches can keep the animation
-# running for a very long time or for ever. Of 200000 plays simulated with the
-# branch probabilities of the frames, more than 200 ran longer than 600 seconds. The
-# check does not say whether these end.
+# running for a very long time or for ever. Of 10000 plays simulated with the branch
+# probabilities of the frames (random numbers seeded with the id and the name), more
+# than 10 ran longer than 600 seconds. The check does not say whether these end.
 al-15	Processing
 al-15	Reading
 al-15	Writing

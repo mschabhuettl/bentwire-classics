@@ -14,6 +14,7 @@
 #    clock. The animations listed in loops.txt (those that never end, and those that
 #    can run very long by chance) are stopped after about 60 fake seconds, as is a group;
 #    any other animation has to end within 1800, and one listed as never ending must not.
+#    Before that, loops.txt has to be what loops.sh makes of the .bwc files.
 # Needs python3 (3.11 or later), flac, unzip, dbus-run-session, busctl and the bentwire
 # binaries.
 set -euo pipefail
@@ -233,6 +234,8 @@ if [ "$got" != "$want" ] || [ "$dup" != 0 ] || [ "$warn" != 0 ]; then
   exit 1
 fi
 echo "5. play"
+"$here/loops.sh" --check
+echo "  loops.txt is current"
 cat > "$tmp/play.sh" <<'SH'
 set -euo pipefail
 "$BIN/bentwired" --headless --seed 1 --characters "$ROOT" > "$LOG" 2>&1 &

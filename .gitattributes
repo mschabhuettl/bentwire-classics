@@ -3,3 +3,4 @@ screenshots/ export-ignore
 .github/ export-ignore
 check.sh export-ignore
 loops.txt export-ignore
+loops.sh export-ignore
