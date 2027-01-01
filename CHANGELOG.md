@@ -15,6 +15,8 @@ All notable changes to the classics pack are documented here. The format follows
 - README: the full run of all animations and the gallery pictures repeated with bentwire
   0.18.0; no picture changed.
 - README, Fidelity: how much the untested placement rule of the vector actors matters.
+- README, Fidelity: how far the colours borrowed for the two Greetings Workshop actors
+  are supported, and three leftover pictures in Rocky of Office 97.
 
 ## [2027.01.0] - 2027-01-01
 

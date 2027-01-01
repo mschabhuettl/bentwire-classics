@@ -300,6 +300,9 @@ Some things look like faults and are what the originals say:
 - Animations with random branches can take a different time on every run; a few idle
   animations may go on for a minute or more.
 - Earl (Agent 2.0) has no word balloon: his file turns it off.
+- Rocky of Office 97 holds three pictures that belong to the early Greetings Workshop file
+  (the indices are equal) and come out green and orange in the Office palette. They sit
+  at the end of `Hide.1` with a duration of 0.
 - Seven Office 2000 and Agent characters hold one sound that is pure silence.
 
 bentwire's own converter tests compare more, for every source: frames, durations,
@@ -337,8 +340,19 @@ actor; frames share poses.
   2.5 % at 2x. Which rule the original program used is not known.
 
 The two Greetings Workshop actors are the weakest point: no source carries their palette,
-so their colours are taken from `rocky-97`, and bentwire's tests compare their pictures
-only by an average colour distance, not pixel for pixel.
+so their colours are taken from `rocky-97`, by bentwire's rule for pictures with the same
+outline, and bentwire's tests compare their pictures only by an average colour distance,
+not pixel for pixel. Counted again from the original files:
+
+- `rocky-greetings-act`: 699 of its 931 different outlines also occur in the Office 97
+  file. On those pictures 82 % of the pixels get exactly the Office colour, and the mean
+  distance per colour channel is 2.6 of 255. Six of its 230 colour indices occur in no such
+  picture; they carry 0.1 % of its pixels and keep a guessed colour.
+- `rocky-earlygreetings-act` is drawn larger (166x125), so no picture of it can be matched
+  with a picture of known colours. Its colours rest on the assumption that both Greetings
+  Workshop files use one palette. One large picture that both files hold with 99 % equal
+  indices supports that; nothing else was found. 13 of its 222 indices (0.8 % of its
+  pixels) occur in no matched picture at all.
 
 ## Screenshots and GIFs
 
