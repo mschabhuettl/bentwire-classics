@@ -12,6 +12,9 @@ All notable changes to the classics pack are documented here. The format follows
   `--accept-new-endless`, so a broken conversion is not listed by accident.
 - `check.sh` fails if the counts of never-ending and long-running animations in the
   README are not those of `loops.txt`.
+- `check.sh`, step 5: every character must show its sentence in a word balloon (or
+  none, if its file turns the balloon off), open its menu on a right click and return
+  the clicked button of a question.
 - README: the frame sounds of the `.ACT` actors and the durations, branches, exits and
   sounds of 21 Agent characters compared with a second reader of the format.
 

@@ -262,8 +262,9 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
-`bentwired`, where each one shows, plays every animation and says a sentence on the
-daemon's fake clock (about nine minutes in all). `loops.txt`, which `loops.sh` writes from
+`bentwired`, where each one shows, plays every animation, says a sentence (in a word
+balloon, unless its file turns that off), opens its menu on a right click and takes the
+answer to a question with two buttons, all on the daemon's fake clock (about nine minutes in all). `loops.txt`, which `loops.sh` writes from
 the frames of the `.bwc` files and the check compares with them, lists the animations that are stopped
 after about 60 seconds of that clock: the 381 that never end, which fail the check if
 they end before that, and 28 that can run very long or for ever by chance, about which the check
