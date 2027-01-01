@@ -10,10 +10,12 @@
 # 4. bentwire: the released daemon lists every character with its label and loads each one
 #    without a warning (bentwired --headless on a private session bus).
 # 5. Play: every character shows, plays each animation of its character.toml (and each
-#    group of an Office 97 actor) and says a sentence, on the headless daemon's fake
-#    clock. The animations listed in loops.txt (those that never end, and those that
-#    can run very long by chance) are stopped after about 60 fake seconds, as is a group;
-#    any other animation has to end within 1800, and one listed as never ending must not.
+#    group of an Office 97 actor), says a sentence (in a word balloon unless its file turns
+#    that off), opens its menu and takes the answer to a question, on the headless
+#    daemon's fake clock. The animations listed in loops.txt (those that never end, and
+#    those that can run very long by chance) are stopped after about 60 fake seconds, as
+#    is a group; any other animation has to end within 1800, and one listed as never
+#    ending must not.
 #    Before that, loops.txt has to be what loops.sh makes of the .bwc files.
 # Needs python3 (3.11 or later), flac, unzip, dbus-run-session, busctl and the bentwire
 # binaries.
@@ -254,7 +256,7 @@ wait "$pid" || rc=1
 exit "$rc"
 SH
 cat > "$tmp/play.py" <<'PY'
-import subprocess, sys, time, tomllib, zipfile
+import json, subprocess, sys, time, tomllib, zipfile
 from pathlib import Path
 
 cli = str(Path(sys.argv[1]) / "bentwire")
@@ -278,9 +280,83 @@ def run(*cmd):
     return subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=60).stdout
 
 
-def advance():
-    run("busctl", "--user", "call", "org.bentwire.Agent", "/org/bentwire/Test",
-        "org.bentwire.Test1", "Advance", "u", str(STEP))
+def test(*args):
+    """Call the daemon's test interface; the reply comes as JSON."""
+    return run("busctl", "--user", "--json=short", "call", "org.bentwire.Agent", "/org/bentwire/Test",
+               "org.bentwire.Test1", *args)
+
+
+def advance(ms=STEP):
+    test("Advance", "u", str(ms))
+
+
+def snapshot():
+    return json.loads(json.loads(test("Snapshot"))["data"][0])
+
+
+def click(button, x, y):
+    for kind in "press", "release":
+        test("Pointer", "suii", kind, str(button), str(x), str(y))
+
+
+def steps(p, each=None):
+    """Advance the fake clock in half seconds until the client p is over or 100 seconds have passed."""
+    for _ in range(200):
+        try:
+            return p.wait(timeout=0.02)
+        except subprocess.TimeoutExpired:
+            advance(500)
+            if each and each():
+                return None
+    p.kill()
+    return None
+
+
+def talk(i, balloon):
+    """Say a sentence, open the menu, ask a question: the faults found, as a list."""
+    faults, text, seen = [], "Hello, this is a test.", []
+    p = subprocess.Popen([cli, "say", text, "--wait"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    rc = steps(p, lambda: seen.append(" ".join(snapshot()["agent_balloon_lines"] or [])))
+    if rc != 0:
+        faults.append(f"say: exit {rc}")
+    elif balloon and text not in seen:
+        faults.append("say: the sentence was never whole in a word balloon")
+    elif not balloon and any(seen):
+        faults.append("say: a word balloon, and the file turns it off")
+    # The menu opens on a right click on the shape; try points of the picture until one hits.
+    box = next((f["opaque"] for f in snapshot()["surfaces"] if f["kind"] == "character"), None)
+    menu = None
+    for k in range(25 if box else 0):
+        click(2, box["x"] + box["w"] * (2 * (k % 5) + 1) // 10, box["y"] + box["h"] * (2 * (k // 5) + 1) // 10)
+        menu = snapshot()["menu"]
+        if menu:
+            break
+    if not menu or not any("label" in item for item in menu):
+        faults.append("menu: none opened on a right click")
+    else:
+        test("Key", "s", "Escape")
+        if snapshot()["menu"]:
+            faults.append("menu: still open after Escape")
+    p = subprocess.Popen([cli, "ask", "Coffee or tea?", "--button", "Coffee", "--button", "Tea"],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    found = []
+
+    def buttons():
+        q = snapshot()["office_balloon"]
+        found[:] = q["buttons"] if q else []
+        return len(found) == 2
+
+    steps(p, buttons)
+    if [b["caption"] for b in found] != ["Coffee", "Tea"]:
+        p.kill()
+        faults.append("ask: no balloon with the two buttons")
+    else:
+        r = found[1]["rect"]
+        click(1, r["x"] + r["w"] // 2, r["y"] + r["h"] // 2)
+        rc, out = steps(p), p.stdout.read().strip()
+        if rc != 0 or out != "button:2":
+            faults.append(f"ask: exit {rc}, answer {out!r} after a click on the second button")
+    return faults
 
 
 def request(*args, cap=CAP):
@@ -308,7 +384,7 @@ def request(*args, cap=CAP):
     return p.returncode, p.stderr.read().strip()
 
 
-errors = ended = stopped = animations = groups = 0
+errors = ended = stopped = animations = groups = talked = balloons = 0
 t0 = time.time()
 for i in ids:
     with zipfile.ZipFile(pack / f"{i}.bwc") as z:
@@ -329,7 +405,7 @@ for i in ids:
     for n in sorted({n for j, n in loops if j == i} - set(own)):
         errors += 1
         print(f"  FAIL {i}: loops.txt names {n}, which character.toml does not have")
-    for args in [("show",)] + [("play", n) for n in names] + [("say", "Hello.")]:
+    for args in [("show",)] + [("play", n) for n in names]:
         # Only an animation of the manifest that is not listed has to end by itself.
         must_end = args[0] == "play" and args[1] in own and (i, args[1]) not in loops
         rc, err = request(*args, cap=LONG if must_end else CAP)
@@ -346,14 +422,22 @@ for i in ids:
         else:
             errors += 1
             print(f"  FAIL {i}: {' '.join(args)}: exit {rc} {err}")
-    if ended - before < 3:  # show, say and at least one animation
+    if ended - before < 2:  # show and at least one animation
         errors += 1
         print(f"  FAIL {i}: no animation ran to its end")
+    balloon = m.get("balloon", {}).get("enabled") is not False
+    faults = talk(i, balloon)
+    errors += len(faults)
+    for fault in faults:
+        print(f"  FAIL {i}: {fault}")
+    talked += not faults
+    balloons += balloon
 for j in sorted({j for j, n in loops} - set(ids)):
     errors += 1
     print(f"  FAIL loops.txt names the character {j}, which the pack does not have")
 print(f"  {len(ids)} characters, {animations} animations and {groups} groups: {ended} requests ended, "
-      f"{stopped} stopped, {errors} errors ({time.time() - t0:.0f} s)")
+      f"{stopped} stopped; {talked} say a sentence ({balloons} in a word balloon), open their menu and "
+      f"take an answer; {errors} errors ({time.time() - t0:.0f} s)")
 sys.exit(1 if errors else 0)
 PY
 env -i PATH="$PATH" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_DATA_DIRS="$tmp/none" \
