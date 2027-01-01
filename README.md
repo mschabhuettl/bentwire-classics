@@ -199,8 +199,8 @@ the command again to update. To remove the pack, delete that folder.
 The command runs `curl` and `tar`. Where `curl` is missing it stops with "cannot run
 "curl"" (before bentwire 0.18.1 with "downloading ... failed"): install `curl` and run it
 again. The `.deb` and `.rpm` of bentwire 0.18.1 recommend `curl`; with the `.deb` a plain
-`apt install` brings it along. Checked with the `.deb` of bentwire 0.18.1 on Ubuntu 24.04, and with
-the `.rpm` of 0.18.0 on Fedora and its Flatpak, where the pack goes to
+`apt install` brings it along. Checked with bentwire 0.18.1: its `.deb` on Ubuntu 24.04, its
+`.rpm` on Fedora and its Flatpak, where the pack goes to
 `~/.var/app/org.bentwire.Agent/data/bentwire/characters/classics`.
 
 A git checkout in the same place works as well and is left alone by the command:
@@ -262,11 +262,13 @@ such as "third-party", and names such as Saeko-sensei and Tutor).
 `BENTWIRE_BIN=<dir with bentwired and bentwire> ./check.sh` checks the pack without the
 originals: the structure, the sounds, the links and every character in a headless
 `bentwired`, where each one shows, plays every animation and says a sentence on the
-daemon's fake clock (about six minutes). An animation still running after about 60 seconds
-of that clock is stopped, so the step finds requests that fail and warnings in the log, not
-an animation that has become endless. CI runs it with the released bentwire 0.18.1, and
-every week with the newest
-bentwire release. GitHub pauses that weekly run after 60 days without activity in the
+daemon's fake clock (about six minutes). `loops.txt` lists the animations that are stopped
+after about 60 seconds of that clock: the 381 that never end, which fail the check if
+they end before that, and 28 that can run very long or for ever by chance, about which the check
+says nothing. Every other animation has to end within 1800 seconds, so one that has
+become endless fails the check. A group of an Office 97 actor picks one of its animations
+at random and is stopped after about 60 seconds like a listed one. CI runs it with the
+released bentwire 0.18.1, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
 
 ## Fidelity
@@ -299,12 +301,16 @@ Some things look like faults and are what the originals say:
 - 381 animations are endless loops (for example `Processing`, `Reading`, `Writing`, and
   `Anim1` of most Microsoft Bob actors). They run until `bentwire stop`; requests queued
   behind them wait, and the stop drops them too.
-- Animations with random branches can take a different time on every run; a few idle
-  animations may go on for a minute or more.
+- Animations with random branches can take a different time on every run. 28 of them go on
+  for ten minutes or more in more than one play of a thousand (`loops.txt` marks them
+  `long`; counted by playing the branch probabilities 200000 times each). Four of these
+  can end within seconds or never, depending on one branch: `Idle(9)` of Rocky,
+  `Processing.2` of Rocky of Office 97, `Thinking` of Scribble and `Anim5` of Shelly.
 - Earl (Agent 2.0) has no word balloon: his file turns it off.
 - Rocky of Office 97 holds three pictures that belong to the early Greetings Workshop file
   (the indices are equal) and come out green and orange in the Office palette. They sit
-  at the end of `Hide.1` with a duration of 0.
+  near the end of `Hide.1` with a duration of 0, and bentwire does not draw a frame of
+  duration 0, so they are never seen.
 - Seven Office 2000 and Agent characters hold one sound that is pure silence.
 
 bentwire's own converter tests compare more, for every source: frames, durations,

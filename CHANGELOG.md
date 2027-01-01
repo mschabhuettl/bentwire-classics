@@ -6,6 +6,19 @@ All notable changes to the classics pack are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `loops.txt` (in the repository, not in the release archive) and its use in step 5 of
+  `check.sh`: the 381 animations that never end must not end before they are stopped, 28 that can run very long
+  by chance are stopped without a verdict, and every other animation has to end within
+  1800 seconds of the fake clock. Until now an animation that had become endless passed.
+- README: which animations can run very long, and that the three leftover pictures of
+  Rocky of Office 97 are never drawn.
+
+### Changed
+
+- README: the `.rpm` and the Flatpak of bentwire 0.18.1 install the pack as well.
+
 ## [2027.01.1] - 2027-01-01
 
 Requires bentwire 0.1.0 or later; checked with bentwire 0.18.0 and 0.18.1. 61 characters,
