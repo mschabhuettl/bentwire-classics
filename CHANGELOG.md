@@ -15,6 +15,11 @@ All notable changes to the classics pack are documented here. The format follows
   strictly: `check.sh` passes, its converter gives every `.bwc`, `CONTENTS.md` and the
   balloon theme byte for byte, and its tarball, `.deb`, `.rpm` and Flatpak install pack
   2027.01.5. CI uses bentwire 0.20.2.
+- Checked with bentwire 0.20.4, which installs the pack release it names (2027.01.5)
+  and checks it against a SHA-256 in the binary: `check.sh` passes, its converter gives
+  the pack byte for byte, and its tarball installs 2027.01.5. README says which release
+  `bentwire characters install classics` fetches from 0.20.4 on, and that `tar` is not
+  used since 0.20.2. CI uses bentwire 0.20.4.
 
 ## [2027.01.5] - 2027-01-01
 
