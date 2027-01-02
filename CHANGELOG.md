@@ -11,6 +11,10 @@ All notable changes to the classics pack are documented here. The format follows
 - README: which comparison was made with which pack; the text poses are left out of the
   comparison with Wine; pack 2027.01.5 installed with the `.deb`, the `.rpm` and the
   Flatpak of bentwire 0.20.0.
+- Checked with bentwire 0.20.2, which reads characters, themes and pack archives more
+  strictly: `check.sh` passes, its converter gives every `.bwc`, `CONTENTS.md` and the
+  balloon theme byte for byte, and its tarball, `.deb`, `.rpm` and Flatpak install pack
+  2027.01.5. CI uses bentwire 0.20.2.
 
 ## [2027.01.5] - 2027-01-01
 

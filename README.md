@@ -205,7 +205,7 @@ the command again to update. To remove the pack, delete that folder.
 The command runs `curl` and `tar`. Where `curl` is missing it stops with "cannot run
 "curl"" (before bentwire 0.18.1 with "downloading ... failed"): install `curl` and run it
 again. The `.deb` and `.rpm` of bentwire 0.18.1 recommend `curl`; with the `.deb` a plain
-`apt install` brings it along. Checked with bentwire 0.20.0: its `.deb` on Ubuntu 24.04, its
+`apt install` brings it along. Checked with bentwire 0.20.2: its `.deb` on Ubuntu 24.04, its
 `.rpm` on Fedora and its Flatpak, where the pack goes to
 `~/.var/app/org.bentwire.Agent/data/bentwire/characters/classics`.
 
@@ -280,7 +280,7 @@ become endless fails the check: first as a `loops.txt` that is not current, and 
 adds a never-ending animation to an existing list only when it is told to accept it. The
 check also compares the two counts in this README with the list. A group of an Office 97 actor picks one of its animations
 at random and is stopped after about 60 seconds like a listed one. CI runs it with the
-released bentwire 0.20.0, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
+released bentwire 0.20.2, and every week with the newest bentwire release. GitHub pauses that weekly run after 60 days without activity in the
 repository.
 
 ## Fidelity
@@ -313,7 +313,7 @@ playing name the bentwire version they were last run with:
   hold no mouth point, and the pictures were not compared pixel for pixel.
 - **No sound.** Checkmate, Max, Merlin (Agent 1.5), Miku, Sharky, Totem, the Office logo
   (`tofflogo-97`) and `zspeaker-bob` are silent because their originals carry no sound.
-- **Conversion.** `regenerate.sh` with the converter of bentwire 0.20.0 gives every
+- **Conversion.** `regenerate.sh` with the converter of bentwire 0.20.2 gives every
   `.bwc`, `CONTENTS.md` and the balloon theme byte for byte.
 - **Playing.** In bentwire 0.20.0 all 61 characters load, ask with buttons and open
   their menu, and 60 speak in a word balloon (Earl's file turns his off). All 2573
